@@ -474,6 +474,7 @@ public class MomentsPage implements Page {
         padBotScrollTop(dataView, botTop);
         padBotScrollTop(hubView, botTop);
         padBotScrollTop(qqbotView, botTop);
+        if (personaPage != null) personaPage.setFormTopPadding(botTop);
     }
 
     private static void padBotScrollTop(View holder, int top) {

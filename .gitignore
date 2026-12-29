@@ -12,6 +12,7 @@ apk_history/
 build/
 app/build/
 gradle-legacy/
+build_gradle.py
 
 # local scratch
 __pycache__/

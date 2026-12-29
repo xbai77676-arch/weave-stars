@@ -91,7 +91,9 @@ public final class PersonaPage {
         form = new LinearLayout(c);
         form.setOrientation(LinearLayout.VERTICAL);
         form.setBackground(Glass.liquid(c, t, Ui.dp(c, 20)));
-        form.setPadding(Ui.dp(c, 14), Ui.dp(c, 14), Ui.dp(c, 14), Ui.dp(c, 14));
+        form.setPadding(Ui.dp(c, 14),
+                Ui.statusBarHeight(c) + Ui.dp(c, 70) + Ui.dp(c, 8),
+                Ui.dp(c, 14), Ui.dp(c, 14));
         formScroll.addView(form, lp(0));
         editLayer.addView(formScroll, new LinearLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -305,6 +307,11 @@ public final class PersonaPage {
     }
 
     public final View view;
+
+    /** Keep the edit form below the shared top bar, like every other list. */
+    public void setFormTopPadding(int px) {
+        form.setPadding(Ui.dp(c, 14), px, Ui.dp(c, 14), Ui.dp(c, 14));
+    }
 
     private void refresh() {
         list.removeAllViews();
