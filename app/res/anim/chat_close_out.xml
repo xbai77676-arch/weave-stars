@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The way back is the mirror image: out to the right, same distance, same
+     260ms as the entrance, so the two halves feel like one gesture. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXDelta="0"
+    android:toXDelta="100%p"
+    android:duration="260"
+    android:interpolator="@android:interpolator/decelerate_cubic" />

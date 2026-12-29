@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.weavestars.app'
+    compileSdk 35
+    buildToolsVersion '35.0.1'
+
+    defaultConfig {
+        applicationId 'com.weavestars.app'
+        // 24 is the floor of com.github.QWEA0:liquidglass (the dock lens). It is
+        // also the last Android version this app still runs on for practical
+        // purposes: API 21-23 covers pre-2016 devices only.
+        minSdk 24
+        // Keep the same target as the legacy hand-rolled build. Raising it to 35
+        // changes runtime behaviour (foreground services, media permissions) and
+        // is a separate decision from migrating the build system.
+        targetSdk 28
+        versionCode 87
+        versionName '1.0.87'
+    }
+
+    signingConfigs {
+        release {
+            def localProps = new Properties()
+            def localFile = rootProject.file('local.properties')
+            if (localFile.exists()) {
+                localFile.withInputStream { localProps.load(it) }
+            }
+            storeFile file('../keystore/weavestars.keystore')
+            storePassword System.getenv('WEAVESTARS_STORE_PASSWORD')
+                    ?: localProps.getProperty('weavestars.storePassword', '')
+            keyAlias 'weavestars'
+            keyPassword System.getenv('WEAVESTARS_KEY_PASSWORD')
+                    ?: localProps.getProperty('weavestars.keyPassword', '')
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    // Source tree lives inside this module (app/), so AGP can keep its
+    // incremental Java compilation snapshot between builds.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = 'weavestars.apk'
+        }
+    }
+}
+
+dependencies {
+    // Real SDF refraction + physical dispersion for the dock, straight into the
+    // View system (no Compose). API 33+ runs the AGSL lens pipeline; below that
+    // it falls back to the C++ blur/aberration one.
+    implementation 'com.github.QWEA0:liquidglass:v2.0.11'
+}

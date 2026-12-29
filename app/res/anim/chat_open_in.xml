@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QQ's entrance: the conversation itself travels in from the right edge.
+     Pure translation, no alpha, so the list underneath stays visible behind
+     it — that old fade was what read as a stall followed by a jump. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXDelta="100%p"
+    android:toXDelta="0"
+    android:duration="260"
+    android:interpolator="@android:interpolator/decelerate_cubic" />

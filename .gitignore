@@ -1,0 +1,25 @@
+# signing
+keystore/
+local.properties
+*.jks
+*.keystore
+
+# builds
+.apk
+*.apk
+apk_history/
+.gradle/
+build/
+app/build/
+gradle-legacy/
+
+# local scratch
+__pycache__/
+*.pyc
+tmp_*
+*.tmp
+*.mojibake
+*.log
+*.iml
+.idea/
+.DS_Store

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen being left must not fade or move: it stays exactly as it was
+     and the conversation slides away over it. Zero-delta translate instead of
+     alpha keeps the background solid for the whole gesture. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXDelta="0"
+    android:toXDelta="0"
+    android:duration="260" />

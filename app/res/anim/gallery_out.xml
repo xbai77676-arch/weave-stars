@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Letting it go: the same sheet falls away under its own weight. Slightly
+     quicker than the rise and accelerating, so it reads as gravity rather
+     than as a reversed animation. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromYDelta="0"
+    android:toYDelta="100%p"
+    android:duration="240"
+    android:interpolator="@android:interpolator/accelerate_quint" />

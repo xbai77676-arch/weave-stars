@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 动漫手绘：继承现有 NoActionBar 主题，只放开状态栏让粉紫蓝渐变铺到顶部。 -->
+    <style name="AnimeTheme" parent="@style/AppTheme">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@drawable/bg_anime_sky</item>
+    </style>
+</resources>
