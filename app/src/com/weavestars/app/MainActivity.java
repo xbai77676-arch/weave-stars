@@ -386,6 +386,7 @@ public class MainActivity extends Activity
             // dock sits at the same height it had when the app opened.
             applyDockClearance();
         }
+        KeepAliveService.sync(this);
         LocalScheduler.schedule(this);
         if (drawer != null) drawer.resumeCover();
     }

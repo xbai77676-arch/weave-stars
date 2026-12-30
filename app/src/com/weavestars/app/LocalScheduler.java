@@ -36,39 +36,75 @@ public final class LocalScheduler {
                     .setAction(LocalAlarmReceiver.ACTION_TICK);
             android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(
                     app, 7, i, android.app.PendingIntent.FLAG_UPDATE_CURRENT);
-            long at = android.os.SystemClock.elapsedRealtime() + 15L * 60L * 1000L;
+            long now = android.os.SystemClock.elapsedRealtime();
+            long at = now + 15L * 60L * 1000L;
             if (android.os.Build.VERSION.SDK_INT >= 23)
                 am.setExactAndAllowWhileIdle(
                         android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pi);
             else
                 am.setExact(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pi);
+            // Some ROMs drop an exact alarm while dozing. A lightweight safety
+            // alarm every 10 minutes re-arms the schedule and restores the
+            // keep-alive service without running any model work.
+            Intent safe = new Intent(app, LocalAlarmReceiver.class)
+                    .setAction(LocalAlarmReceiver.ACTION_SAFETY);
+            android.app.PendingIntent spi = android.app.PendingIntent.getBroadcast(
+                    app, 8, safe, android.app.PendingIntent.FLAG_UPDATE_CURRENT);
+            long atSafe = now + 10L * 60L * 1000L;
+            if (android.os.Build.VERSION.SDK_INT >= 23)
+                am.setAndAllowWhileIdle(
+                        android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, atSafe, spi);
+            else
+                am.set(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, atSafe, spi);
         } catch (Exception e) {
             LocalLog.error(c, "ALARM", e);
         }
     }
 
+    /** Tracks every async job started by a tick so the wake lock is held
+     *  until the last one actually finishes, not just until the first return. */
+    private static final class Tracker {
+        private final java.util.concurrent.atomic.AtomicInteger inflight =
+                new java.util.concurrent.atomic.AtomicInteger(1);
+        private final java.util.concurrent.atomic.AtomicBoolean released =
+                new java.util.concurrent.atomic.AtomicBoolean(false);
+        private final Runnable done;
+
+        Tracker(Runnable done) { this.done = done; }
+
+        void async(final Runnable work) {
+            inflight.incrementAndGet();
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    try { work.run(); }
+                    catch (Throwable ignored) {}
+                    finally { finish(); }
+                }
+            }, "weavestars-tick").start();
+        }
+
+        void finish() {
+            if (inflight.decrementAndGet() <= 0
+                    && released.compareAndSet(false, true) && done != null) done.run();
+        }
+    }
+
     /** @param done optional wake-lock release callback, run after generation. */
     public static void tick(final Context c, final Runnable done) {
-        final java.util.concurrent.atomic.AtomicBoolean released =
-                new java.util.concurrent.atomic.AtomicBoolean(false);
-        final Runnable doneOnce = new Runnable() {
-            @Override public void run() {
-                if (released.compareAndSet(false, true) && done != null) done.run();
-            }
-        };
+        final Tracker tr = new Tracker(done);
         schedule(c);
         // Auto backup is independent of the local brain switch.
         try { LocalBackup.autoTick(c); } catch (Exception e) { LocalLog.error(c, "BACKUP/AUTO", e); }
         if (!LocalBrain.enabled(c)) {
             LocalLog.record(c, "PROACTIVE", "skip: local_mode off");
-            doneOnce.run();
+            tr.finish();
             return;
         }
-        try { evolve(c); } catch (Exception e) { LocalLog.error(c, "EVOLVE", e); }
-        try { autoPublish(c); } catch (Exception e) { LocalLog.error(c, "AUTO_PUBLISH", e); }
+        tr.async(new Runnable() { @Override public void run() { evolve(c, tr); } });
+        tr.async(new Runnable() { @Override public void run() { autoPublish(c, tr); } });
         if (!LocalBrain.proactiveOn(c)) {
             LocalLog.record(c, "PROACTIVE", "skip: local_proactive off");
-            doneOnce.run();
+            tr.finish();
             return;
         }
         final JSONObject rule = LocalPlugins.proactive(c);
@@ -87,7 +123,7 @@ public final class LocalScheduler {
         } catch (Exception e) { LocalLog.error(c, "PROACTIVE", e); }
         if (!rule.optBoolean("on", true)) {
             LocalLog.record(c, "PROACTIVE", "skip: plugin proactive off");
-            doneOnce.run();
+            tr.finish();
             return;
         }
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
@@ -95,19 +131,19 @@ public final class LocalScheduler {
         int end = rule.optInt("endHour", 24);
         if (hour < start || hour >= end) {
             LocalLog.record(c, "PROACTIVE", "skip: quiet hour=" + hour);
-            doneOnce.run();
+            tr.finish();
             return;
         }
 
-        try { groupTick(c, rule, doneOnce); }
-        catch (Exception e) { LocalLog.error(c, "GROUP_PROACTIVE", e); }
+        groupTick(c, rule, tr);
+       
 
         JSONObject st = LocalData.proactive(c);
         long now = System.currentTimeMillis();
         if (now < st.optLong("cooldown_until", 0)) {
             LocalLog.record(c, "PROACTIVE", "skip: cooldown until "
                     + st.optLong("cooldown_until", 0));
-            doneOnce.run();
+            tr.finish();
             return;
         }
         long interval = Math.max(15, rule.optInt("intervalMin", 30)) * 60L * 1000L;
@@ -115,23 +151,22 @@ public final class LocalScheduler {
         if (now - last < interval) {
             LocalLog.record(c, "PROACTIVE", "skip: interval " + Math.round((now - last) / 60000)
                     + "m < " + Math.round(interval / 60000) + "m");
-            doneOnce.run();
+            tr.finish();
             return;
         }
 
         JSONArray cards = PersonaCard.all(c);
         if (cards.length() == 0) {
-            doneOnce.run();
+            tr.finish();
             return;
         }
         final int startIdx = Math.floorMod(st.optInt("next_role", 0), cards.length());
         LocalLog.record(c, "PROACTIVE", "fire start=" + startIdx
                 + " cards=" + cards.length());
 
-        new Thread(new Runnable() {
+        tr.async(new Runnable() {
             @Override public void run() {
-                try {
-                    boolean delivered = false;
+                boolean delivered = false;
                     int attempts = Math.min(cards.length(), 4);
                     // 失败也顺延下一个角色，避免一次模型报错就把 next_role
                     // 永远卡在同一个角色上。
@@ -190,22 +225,21 @@ public final class LocalScheduler {
                         }
                     }
                     if (!delivered) {
-                        JSONObject s = LocalData.proactive(c);
-                        s.put("next_role", (startIdx + 1) % cards.length());
-                        LocalData.proactivePut(c, s);
+                        try {
+                            JSONObject s = LocalData.proactive(c);
+                            s.put("next_role", (startIdx + 1) % cards.length());
+                            LocalData.proactivePut(c, s);
+                        } catch (Exception e) {
+                            LocalLog.error(c, "PROACTIVE", e);
+                        }
                     }
-                } catch (Exception e) {
-                    LocalLog.error(c, "PROACTIVE", e);
-                } finally {
-                    doneOnce.run();
-                }
             }
-        }).start();
+        });
     }
 
     /** Let one role open a group room on her own, on a slower cadence than DMs. */
     private static void groupTick(final Context c, JSONObject rule,
-                                  final Runnable doneOnce) {
+                                  final Tracker tr) {
         if (!LocalPlugins.groupProactiveOn(c)) return;
         final JSONArray groups = Store.groups(c);
         if (groups.length() == 0) return;
@@ -248,7 +282,7 @@ public final class LocalScheduler {
         final String name = card.optString("name", LocalData.whoName(who));
         LocalLog.record(c, "GROUP_PROACTIVE", "fire gid=" + gid + " who=" + who
                 + " name=" + name);
-        new Thread(new Runnable() {
+        tr.async(new Runnable() {
             @Override public void run() {
                 try {
                     String text = LocalBrain.groupProactive(c, gid, who, hint(c, who));
@@ -263,11 +297,9 @@ public final class LocalScheduler {
                     LocalData.proactivePut(c, s);
                 } catch (Exception e) {
                     LocalLog.error(c, "GROUP_PROACTIVE", e);
-                } finally {
-                    if (doneOnce != null) doneOnce.run();
                 }
             }
-        }).start();
+        });
     }
 
     /** File one role's proactive line into a group room and notify the owner. */
@@ -300,7 +332,7 @@ public final class LocalScheduler {
      * (no separate switch). Diary and moment auto-publishing follow their own
      * plugin schedules in autoPublish().
      */
-    private static void evolve(final Context c) {
+    private static void evolve(final Context c, final Tracker tr) {
         LocalMemoryGraph.decay(c);
         final String today = new java.text.SimpleDateFormat("yyyy-MM-dd",
                 java.util.Locale.CHINA).format(new java.util.Date());
@@ -330,7 +362,7 @@ public final class LocalScheduler {
         if (hour < 0 || hour >= 6) return;
         try { st.put("evolve_day", today); LocalData.proactivePut(c, st); }
         catch (Exception e) { return; }
-        new Thread(new Runnable() {
+        tr.async(new Runnable() {
             @Override public void run() {
                 JSONArray cards = PersonaCard.all(c);
                 for (int i = 0; i < cards.length(); i++) {
@@ -355,7 +387,7 @@ public final class LocalScheduler {
                     } catch (Exception ignored) {}
                 }
             }
-        }).start();
+        });
     }
 
     private static final Object PUB_LOCK = new Object();
@@ -367,7 +399,7 @@ public final class LocalScheduler {
      * Ticks run every 15 minutes, so a per-day/hour slot key keeps each
      * scheduled hour from firing repeatedly.
      */
-    private static void autoPublish(final Context c) {
+    private static void autoPublish(final Context c, final Tracker tr) {
         if (!LocalPlugins.memoryOn(c)) return;
         if (!LocalBrain.enabled(c)) return;
         JSONArray cards = PersonaCard.all(c);
@@ -403,7 +435,7 @@ public final class LocalScheduler {
                 LocalData.proactivePut(c, st);
             } catch (Exception e) { LocalLog.error(c, "AUTO_PUBLISH", e); return; }
         }
-        for (String[] job : jobs) fireAutoPublish(c, job[0], job[1], today);
+        for (String[] job : jobs) fireAutoPublish(c, job[0], job[1], today, tr);
     }
 
     private static boolean shouldFire(JSONObject rule, String kind, String who,
@@ -429,8 +461,8 @@ public final class LocalScheduler {
     }
 
     private static void fireAutoPublish(final Context c, final String kind,
-            final String who, final String today) {
-        new Thread(new Runnable() {
+            final String who, final String today, final Tracker tr) {
+        tr.async(new Runnable() {
             @Override public void run() {
                 try {
                     if ("diary".equals(kind)) {
@@ -472,7 +504,7 @@ public final class LocalScheduler {
                     LocalLog.error(c, "AUTO_PUBLISH", e);
                 }
             }
-        }).start();
+        });
     }
 
     /** 生成失败时把时段占位退回，让下一个 15 分钟 tick 还能重试该角色。 */

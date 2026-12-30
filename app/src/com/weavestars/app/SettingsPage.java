@@ -1739,10 +1739,9 @@ public class SettingsPage implements Page {
     // ------------------------------------------------------ 通用 / 后台收消息
     private void fillBackground(LinearLayout body) {
         body.addView(infoCard(
-                "她主动说话由这台手机自己定时生成。系统熄屏后会冻结后台，"
-                + "所以第一次装好请把电池优化设为「不优化」，再允许自启动、"
-                + "在最近任务里锁定织星。不然主动消息会攒着，"
-                + "等你再打开 App 才一起冒出来。"));
+                "她主动说话由这台手机自己定时生成。常驻一条静默通知，"
+                + "熄屏后也能按时醒来；如果系统仍然清理后台，"
+                + "请把电池优化设为「不优化」，并允许自启动、在最近任务里锁定织星。"));
         final TextView state = (TextView) infoCard("");
         body.addView(state);
         final Runnable refresh = new Runnable() {
@@ -1753,6 +1752,8 @@ public class SettingsPage implements Page {
                                 / 60000L) + " 分钟前";
                 state.setText("本地定时：运行中"
                         + "\n上次触发：" + ago
+                        + "\n后台保活：" + (Store.p(a).getBoolean("keepalive_on", true)
+                                ? "开" : "关")
                         + "\n电池优化：" + (batteryWhitelisted()
                                 ? "已允许后台" : "未允许（建议开启）"));
             }
@@ -1769,6 +1770,25 @@ public class SettingsPage implements Page {
             }
         });
         body.addView(allow);
+
+        final TextView keep = outlineButton("");
+        final Runnable refreshKeep = new Runnable() {
+            @Override public void run() {
+                boolean on = Store.p(a).getBoolean("keepalive_on", true);
+                keep.setText("常驻后台保活：" + (on ? "开（点此关闭）" : "关（点此开启）"));
+            }
+        };
+        keep.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                boolean on = !Store.p(a).getBoolean("keepalive_on", true);
+                Store.p(a).edit().putBoolean("keepalive_on", on).apply();
+                KeepAliveService.sync(a);
+                refreshKeep.run();
+                refresh.run();
+            }
+        });
+        refreshKeep.run();
+        body.addView(keep);
 
         final TextView detail = outlineButton("打开应用详情 / 自启动设置");
         detail.setOnClickListener(new View.OnClickListener() {
@@ -1869,7 +1889,7 @@ public class SettingsPage implements Page {
     }
 
     private void fillAboutLog(LinearLayout body) {
-        body.addView(aboutBlock("1.0.87 · 测试版",
+        body.addView(aboutBlock("1.0.88 · 测试版",
                 "当前版本为测试版，暂时轮空。"));
     }
     private void fillAboutAndroid(LinearLayout body) {

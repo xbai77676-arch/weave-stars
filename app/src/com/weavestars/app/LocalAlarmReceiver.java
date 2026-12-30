@@ -12,11 +12,21 @@ public final class LocalAlarmReceiver extends BroadcastReceiver {
 
     @Override public void onReceive(final Context context, Intent intent) {
         final Context app = context.getApplicationContext();
+        String action = intent == null ? "" : intent.getAction();
+        // Restore the quiet keep-alive service whenever the system wakes us,
+        // in case an OEM killed it while the screen was off.
+        KeepAliveService.sync(app);
+        // Safety alarm: light recovery only, never runs the model.
+        if (ACTION_SAFETY.equals(action)) {
+            try { QQBotService.sync(app); } catch (Throwable ignored) {}
+            LocalScheduler.schedule(app);
+            return;
+        }
         PowerManager pm = (PowerManager) app.getSystemService(Context.POWER_SERVICE);
         final PowerManager.WakeLock wl = pm == null ? null
                 : pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,
                         "WeaveStars:localtick");
-        if (wl != null) wl.acquire(20000L);
+        if (wl != null) wl.acquire(60000L);
         new Thread(new Runnable() {
             @Override public void run() {
                 try {

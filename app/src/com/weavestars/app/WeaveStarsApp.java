@@ -71,6 +71,7 @@ public class WeaveStarsApp extends Application {
             @Override public void run() {
                 LocalMemoryGraph.ensureExtracted(WeaveStarsApp.this);
                 LocalBackup.autoTick(WeaveStarsApp.this);
+                KeepAliveService.sync(WeaveStarsApp.this);
                 try { QQBotService.sync(WeaveStarsApp.this); } catch (Throwable ignored) {}
             }
         }).start();
