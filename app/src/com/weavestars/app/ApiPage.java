@@ -152,7 +152,7 @@ public final class ApiPage {
         });
         voiceCard.addView(eVoiceBase);
         voiceCard.addView(label("语音 API Key（留空同主接口）"));
-        eVoiceKey = field(Store.p(c).getString("local_voice_api_key", ""),
+        eVoiceKey = field(Secrets.get(c, "local_voice_api_key"),
                 "语音服务专用 Key，如 sk-xxxxx / brz_xxxxx，订阅 Key 原样填", true);
         voiceCard.addView(eVoiceKey);
         voiceCard.addView(label("ASR 模型名"));
@@ -422,14 +422,14 @@ public final class ApiPage {
         SharedPreferences.Editor ed = Store.p(c).edit();
         ed.putBoolean("local_mode", true)
           .putString("local_base_url", eBase.getText().toString().trim().replaceAll("/+$", ""))
-          .putString("local_api_key", eKey.getText().toString().trim())
+          .putString("local_api_key", Secrets.encrypt(eKey.getText().toString().trim()))
           .putString("local_model", eModel.getText().toString().trim())
           .putString("local_asr_model", eAsr.getText().toString().trim())
           .putString("local_tts_model", eTtsModel.getText().toString().trim())
           .putString("local_tts_voice", voice)
           .putString("local_voice_base_url", eVoiceBase.getText().toString().trim()
                   .replaceAll("/+$", ""))
-          .putString("local_voice_api_key", eVoiceKey.getText().toString().trim())
+          .putString("local_voice_api_key", Secrets.encrypt(eVoiceKey.getText().toString().trim()))
           .apply();
         String proto = VoiceProtocol.resolve(c);
         String tm = eTtsModel.getText().toString().trim().toLowerCase(Locale.ROOT);
