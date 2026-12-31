@@ -1,1 +1,426 @@
-cGFja2FnZSBjb20ud2VhdmVzdGFycy5hcHA7CgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQ7CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuU2hhcmVkUHJlZmVyZW5jZXM7CmltcG9ydCBhbmRyb2lkLnV0aWwuQmFzZTY0OwppbXBvcnQgb3JnLmpzb24uSlNPTkFycmF5OwppbXBvcnQgb3JnLmpzb24uSlNPTk9iamVjdDsKaW1wb3J0IGphdmEuaW8uRmlsZTsKaW1wb3J0IGphdmEuaW8uRmlsZUlucHV0U3RyZWFtOwppbXBvcnQgamF2YS5pby5GaWxlT3V0cHV0U3RyZWFtOwppbXBvcnQgamF2YS50ZXh0LlNpbXBsZURhdGVGb3JtYXQ7CmltcG9ydCBqYXZhLnV0aWwuRGF0ZTsKaW1wb3J0IGphdmEudXRpbC5Mb2NhbGU7CmltcG9ydCBqYXZhLnV0aWwuQXJyYXlzOwppbXBvcnQgamF2YS51dGlsLk1hcDsKCi8qKgogKiBQaG9uZS10by1waG9uZSBiYWNrdXAgb2YgdGhlIGxvY2FsIGJyYWluJ3MgZGF0YSAobm8gbWVkaWEgZmlsZXMpLgogKgogKiBQcm9kdWNlcyBhIHNpbmdsZSBKU09OIHBhY2thZ2UgaW4gRG93bmxvYWQgY29udGFpbmluZyBjb252ZXJzYXRpb25zLAogKiBkaWFyeSwgbW9tZW50cywgbW9vZCwgbWVtb3JpZXMsIHN0YXIgbWFwLCBncm91cCBjaGF0cywgcGVyc29uYSBjYXJkcyBhbmQKICogcGx1Z2luIHNldHRpbmdzLiBBUEkga2V5cyBhcmUgZGVsaWJlcmF0ZWx5IGV4Y2x1ZGVkIGZyb20gdGhlIHBhY2thZ2UuCiAqLwpwdWJsaWMgZmluYWwgY2xhc3MgTG9jYWxCYWNrdXAgewogICAgcHJpdmF0ZSBMb2NhbEJhY2t1cCgpIHt9CiAgICBwdWJsaWMgc3RhdGljIGZpbmFsIFN0cmluZyBBVVRPX0ZJTEUgPSAieGx4X2JhY2t1cF9hdXRvLmpzb24iOwogICAgcHVibGljIHN0YXRpYyBmaW5hbCBTdHJpbmcgQVVUT19PTiA9ICJsb2NhbF9hdXRvX2JhY2t1cCI7CiAgICBwdWJsaWMgc3RhdGljIGZpbmFsIFN0cmluZyBMQVNUX0FVVE8gPSAibGFzdF9hdXRvX2JhY2t1cCI7CiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBsb25nIERBWSA9IDI0TCAqIDM2MDBMICogMTAwMEw7CgogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgU3RyaW5nW10gU0FGRV9TRVRUSU5HUyA9IHsKICAgICAgICAgICAgImxvY2FsX2Jhc2VfdXJsIiwgImxvY2FsX21vZGVsIiwgImxvY2FsX2Fzcl9tb2RlbCIsICJsb2NhbF90dHNfbW9kZWwiLAogICAgICAgICAgICAibG9jYWxfdHRzX3ZvaWNlIiwgImxvY2FsX3R0c19tb2RlIiwgImxvY2FsX3ZvaWNlX2Jhc2VfdXJsIiwKICAgICAgICAgICAgImxvY2FsX3ZvaWNlX3Byb3RvY29sIiwgImxvY2FsX3ZvaWNlX2lkcyIsCiAgICAgICAgICAgICJsb2NhbF92b2ljZV9zYW1wbGUiLAogICAgICAgICAgICAibG9jYWxfYmFsYW5jZV91cmwiLCAibG9jYWxfcHJvYWN0aXZlIiwgImxvY2FsX21vZGUiLAogICAgICAgICAgICAvLyBJZGVudGl0eSwgcHJvZmlsZSwgYXBwZWFyYW5jZSBhbmQgbWVkaWEgcGF0aHM6IHdpdGhvdXQgdGhlc2UgYQogICAgICAgICAgICAvLyBmcmVzaCBwaG9uZSByZXN0b3JlcyB0aGUgSlNPTiBidXQgbG9zZXMgZXZlcnkgYXZhdGFyIGFuZCBzZXR0aW5nLgogICAgICAgICAgICAidGhlbWUiLCAibmlnaHRfbW9kZSIsICJmb250X3NpemUiLCAid2FsbHBhcGVyX29uIiwKICAgICAgICAgICAgInRpbnRfYWNjZW50IiwgInRpbnRfZGFyayIsICJ0aW50X3ByaW1hcnkiLAogICAgICAgICAgICAicHJvZmlsZSIsICJuaWNrbmFtZSIsICJhdmF0YXJfcGF0aCIsCiAgICAgICAgICAgICJkcmF3ZXJfY292ZXJfcGF0aCIsICJkcmF3ZXJfc2hvd19wYXRoIiwgInN0YWdlX2JnX3BhdGgiLAogICAgICAgICAgICAibWVfYXZhdGFyX2ZyYW1lIiwgImJvdF9hdmF0YXJfZnJhbWUiCiAgICB9OwoKICAgIHB1YmxpYyBzdGF0aWMgU3RyaW5nIGZpbGVOYW1lKCkgewogICAgICAgIHJldHVybiAieGx4X2JhY2t1cF8iICsgbmV3IFNpbXBsZURhdGVGb3JtYXQoInl5eXlNTWRkX0hIbW0iLCBMb2NhbGUuQ0hJTkEpCiAgICAgICAgICAgICAgICAuZm9ybWF0KG5ldyBEYXRlKCkpICsgIi5qc29uIjsKICAgIH0KCiAgICAvKiogRnVsbCBkYXRhIHNuYXBzaG90IG9mIHRoZSBsb2NhbCBicmFpbiAobm8gQVBJIGtleXMpLiAqLwogICAgcHVibGljIHN0YXRpYyBKU09OT2JqZWN0IHNuYXBzaG90KENvbnRleHQgYykgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgSlNPTk9iamVjdCByb290ID0gTG9jYWxNaWdyYXRpb24uZXhwb3J0UGFja2FnZShjKTsKICAgICAgICByb290LnB1dCgiYmFja3VwX2Zvcm1hdCIsICJ4bHgtcGhvbmUtYmFja3VwLXYxIik7CiAgICAgICAgcm9vdC5wdXQoImJhY2t1cF9hdCIsIFN5c3RlbS5jdXJyZW50VGltZU1pbGxpcygpKTsKICAgICAgICByb290LnB1dCgibWVkaWFfZGlyIiwgYy5nZXRGaWxlc0RpcigpLmdldEFic29sdXRlUGF0aCgpKTsKICAgICAgICByb290LnB1dCgibWVkaWEiLCBjb2xsZWN0TWVkaWEoYykpOwogICAgICAgIHJvb3QucHV0KCJwZXJzb25hcyIsIFBlcnNvbmFDYXJkLmFsbChjKSk7CiAgICAgICAgSlNPTk9iamVjdCBwbHVnaW5zID0gTG9jYWxQbHVnaW5zLmNvbmZpZyhjKTsKICAgICAgICByb290LnB1dCgicGx1Z2lucyIsIHBsdWdpbnMpOwogICAgICAgIFNoYXJlZFByZWZlcmVuY2VzIHByZWYgPSBTdG9yZS5wKGMpOwogICAgICAgIEpTT05PYmplY3Qgc2V0dGluZ3MgPSBuZXcgSlNPTk9iamVjdCgpOwogICAgICAgIGZvciAoTWFwLkVudHJ5PFN0cmluZywgPz4gZSA6IHByZWYuZ2V0QWxsKCkuZW50cnlTZXQoKSkgewogICAgICAgICAgICBTdHJpbmcgayA9IGUuZ2V0S2V5KCk7CiAgICAgICAgICAgIGlmICghKGUuZ2V0VmFsdWUoKSBpbnN0YW5jZW9mIFN0cmluZykpIGNvbnRpbnVlOwogICAgICAgICAgICBpZiAoIWsuc3RhcnRzV2l0aCgibWVfIikgJiYgIUFycmF5cy5hc0xpc3QoU0FGRV9TRVRUSU5HUykuY29udGFpbnMoaykpCiAgICAgICAgICAgICAgICBjb250aW51ZTsKICAgICAgICAgICAgU3RyaW5nIHYgPSAoU3RyaW5nKSBlLmdldFZhbHVlKCk7CiAgICAgICAgICAgIGlmICh2Lmxlbmd0aCgpID4gMCkgc2V0dGluZ3MucHV0KGssIHYpOwogICAgICAgIH0KICAgICAgICBzZXR0aW5ncy5wdXQoImxvY2FsX3Byb2FjdGl2ZSIsIHByZWYuZ2V0Qm9vbGVhbigibG9jYWxfcHJvYWN0aXZlIiwgdHJ1ZSkpOwogICAgICAgIHJvb3QucHV0KCJzZXR0aW5ncyIsIHNldHRpbmdzKTsKICAgICAgICByZXR1cm4gcm9vdDsKICAgIH0KCiAgICAvKiogV3JpdGUgdGhlIHNuYXBzaG90IHRvIERvd25sb2FkIHZpYSBNZWRpYVN0b3JlIGFuZCByZXR1cm4gaXRzIHBhdGguICovCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyB3cml0ZShDb250ZXh0IGMpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIEpTT05PYmplY3Qgcm9vdCA9IHNuYXBzaG90KGMpOwogICAgICAgIFN0cmluZyByYXcgPSByb290LnRvU3RyaW5nKCk7CiAgICAgICAgU3RyaW5nIHBhdGggPSBMb2NhbEZpbGVzLndyaXRlRG93bmxvYWQoYywgZmlsZU5hbWUoKSwgcmF3KTsKICAgICAgICBTdHJpbmcgc3VtbWFyeSA9ICLlt7LmiZPljIUgIiArIHBhdGggKyAi77yIIiArIChyYXcubGVuZ3RoKCkgLyAxMDI0KSArICIgS0LvvIkiOwogICAgICAgIEpTT05PYmplY3QgbGIgPSByb290Lm9wdEpTT05PYmplY3QoImxvY2FsX2JyYWluIik7CiAgICAgICAgSlNPTkFycmF5IGRpYXJ5ID0gbGIgPT0gbnVsbCA/IG51bGwgOiBsYi5vcHRKU09OQXJyYXkoImRpYXJ5Iik7CiAgICAgICAgSlNPTkFycmF5IHN0YXJzID0gcm9vdC5vcHRKU09OQXJyYXkoInN0YXJtYXAiKTsKICAgICAgICBMb2NhbExvZy5yZWNvcmQoYywgIkJBQ0tVUCIsIHN1bW1hcnkgKyAiIGRpYXJ5PSIKICAgICAgICAgICAgICAgICsgKGRpYXJ5ID09IG51bGwgPyAwIDogZGlhcnkubGVuZ3RoKCkpCiAgICAgICAgICAgICAgICArICIgc3Rhcm1hcD0iICsgKHN0YXJzID09IG51bGwgPyAwIDogc3RhcnMubGVuZ3RoKCkpKTsKICAgICAgICByZXR1cm4gc3VtbWFyeTsKICAgIH0KCiAgICAvKiogRGFpbHkgYXV0b21hdGljIGJhY2t1cCB0aGF0IGFsd2F5cyBvdmVyd3JpdGVzIHRoZSBzYW1lIGZpbGUsIG5vIEFQSSBrZXlzLiAqLwogICAgcHVibGljIHN0YXRpYyBTdHJpbmcgd3JpdGVBdXRvKENvbnRleHQgYykgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgSlNPTk9iamVjdCByb290ID0gc25hcHNob3QoYyk7CiAgICAgICAgU3RyaW5nIHJhdyA9IHJvb3QudG9TdHJpbmcoKTsKICAgICAgICBMb2NhbEZpbGVzLmRlbGV0ZURvd25sb2FkKGMsIEFVVE9fRklMRSk7CiAgICAgICAgU3RyaW5nIHBhdGggPSBMb2NhbEZpbGVzLndyaXRlRG93bmxvYWQoYywgQVVUT19GSUxFLCByYXcpOwogICAgICAgIFN0b3JlLnAoYykuZWRpdCgpLnB1dExvbmcoTEFTVF9BVVRPLCBTeXN0ZW0uY3VycmVudFRpbWVNaWxsaXMoKSkuYXBwbHkoKTsKICAgICAgICBTdHJpbmcgc3VtbWFyeSA9ICLlt7Loh6rliqjlpIfku70gIiArIHBhdGggKyAi77yIIiArIChyYXcubGVuZ3RoKCkgLyAxMDI0KSArICIgS0LvvIkiOwogICAgICAgIExvY2FsTG9nLnJlY29yZChjLCAiQkFDS1VQL0FVVE8iLCBzdW1tYXJ5KTsKICAgICAgICByZXR1cm4gc3VtbWFyeTsKICAgIH0KCiAgICAvKiogQ2FsbGVkIGJ5IHRoZSAxNS1taW51dGUgdGljayBhbmQgb24gYXBwIHN0YXJ0OyBhdCBtb3N0IG9uY2UgcGVyIDI0aC4gKi8KICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBhdXRvVGljayhDb250ZXh0IGMpIHsKICAgICAgICB0cnkgewogICAgICAgICAgICBpZiAoIVN0b3JlLnAoYykuZ2V0Qm9vbGVhbihBVVRPX09OLCB0cnVlKSkgcmV0dXJuOwogICAgICAgICAgICBsb25nIGxhc3QgPSBTdG9yZS5wKGMpLmdldExvbmcoTEFTVF9BVVRPLCAwTCk7CiAgICAgICAgICAgIGlmIChsYXN0ID4gMCAmJiBTeXN0ZW0uY3VycmVudFRpbWVNaWxsaXMoKSAtIGxhc3QgPCBEQVkpIHJldHVybjsKICAgICAgICAgICAgd3JpdGVBdXRvKGMpOwogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBlKSB7CiAgICAgICAgICAgIExvY2FsTG9nLmVycm9yKGMsICJCQUNLVVAvQVVUTyIsIGUpOwogICAgICAgIH0KICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyBhdXRvU3VtbWFyeShDb250ZXh0IGMpIHsKICAgICAgICBsb25nIGxhc3QgPSBTdG9yZS5wKGMpLmdldExvbmcoTEFTVF9BVVRPLCAwTCk7CiAgICAgICAgaWYgKGxhc3QgPD0gMCkgcmV0dXJuICLlsJrmnKroh6rliqjlpIfku70iOwogICAgICAgIHJldHVybiAi5LiK5qyh6Ieq5Yqo5aSH5Lu977yaIiArIG5ldyBTaW1wbGVEYXRlRm9ybWF0KCJ5eXl5LU1NLWRkIEhIOm1tIiwgTG9jYWxlLkNISU5BKQogICAgICAgICAgICAgICAgLmZvcm1hdChuZXcgRGF0ZShsYXN0KSk7CiAgICB9CgogICAgLyoqIFJlYWQgdGhlIG5ld2VzdCBtYW51YWwgYmFja3VwIHBhY2thZ2UgZnJvbSBEb3dubG9hZDsgbnVsbCBpZiBub25lLiAqLwogICAgcHVibGljIHN0YXRpYyBTdHJpbmcgbGF0ZXN0SnNvbihDb250ZXh0IGMpIHsKICAgICAgICByZXR1cm4gTG9jYWxGaWxlcy5yZWFkRG93bmxvYWQoYywgInhseF9iYWNrdXBfIiwgQVVUT19GSUxFKTsKICAgIH0KCiAgICAvKiogUmVzdG9yZSBhIGJhY2t1cCBwYWNrYWdlIChkYXRhICsgcGVyc29uYSBjYXJkcyArIHBsdWdpbnMgKyBzZXR0aW5ncykuICovCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyByZXN0b3JlSnNvbihDb250ZXh0IGMsIFN0cmluZyBqc29uKSB7CiAgICAgICAgaWYgKGpzb24gPT0gbnVsbCB8fCBqc29uLmxlbmd0aCgpIDwgMikgcmV0dXJuICLmsqHmib7liLDlpIfku73ljIUiOwogICAgICAgIEpTT05PYmplY3Qgcm9vdDsKICAgICAgICB0cnkgeyByb290ID0gbmV3IEpTT05PYmplY3QoanNvbik7IH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGUpIHsgcmV0dXJuICLlpIfku73ljIXor7vkuI3lh7rmnaXmiJbmoLzlvI/kuI3lr7kiOyB9CiAgICAgICAgU3RyaW5nIHJlcyA9ICIiOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIC8vIFdyaXRlIGltYWdlcyBiYWNrIGJlZm9yZSBwYXRoLWJlYXJpbmcgc2V0dGluZ3Mgc28gYm90aCBvbGQgYW5kCiAgICAgICAgICAgIC8vIG5ldyBhYnNvbHV0ZSBwYXRocyBnZXQgbm9ybWFsaXNlZCB0byB0aGlzIHBob25lJ3MgZmlsZXNEaXIuCiAgICAgICAgICAgIHJlc3RvcmVNZWRpYShjLCByb290KTsKICAgICAgICAgICAgYmluZFVzZXJNZWRpYVBhdGhzKGMsIHJvb3QpOwogICAgICAgICAgICBKU09OQXJyYXkgcGVyc29uYXMgPSByb290Lm9wdEpTT05BcnJheSgicGVyc29uYXMiKTsKICAgICAgICAgICAgaWYgKHBlcnNvbmFzICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcGVyc29uYXMubGVuZ3RoKCk7IGkrKykgewogICAgICAgICAgICAgICAgICAgIEpTT05PYmplY3QgbyA9IHBlcnNvbmFzLm9wdEpTT05PYmplY3QoaSk7CiAgICAgICAgICAgICAgICAgICAgaWYgKG8gPT0gbnVsbCkgY29udGludWU7CiAgICAgICAgICAgICAgICAgICAgU3RyaW5nIGlkID0gby5vcHRTdHJpbmcoImlkIiwgIiIpOwogICAgICAgICAgICAgICAgICAgIFN0cmluZyBuYW1lID0gby5vcHRTdHJpbmcoIm5hbWUiLCAiIikudHJpbSgpOwogICAgICAgICAgICAgICAgICAgIEpTT05PYmplY3Qgb2xkID0gbnVsbDsKICAgICAgICAgICAgICAgICAgICBKU09OQXJyYXkgY2FyZHMgPSBQZXJzb25hQ2FyZC5hbGwoYyk7CiAgICAgICAgICAgICAgICAgICAgZm9yIChpbnQgaiA9IDA7IGogPCBjYXJkcy5sZW5ndGgoKTsgaisrKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIEpTT05PYmplY3QgZSA9IGNhcmRzLm9wdEpTT05PYmplY3Qoaik7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmIChlICE9IG51bGwgJiYgbmFtZS5sZW5ndGgoKSA+IDAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAmJiBuYW1lLmVxdWFscyhlLm9wdFN0cmluZygibmFtZSIsICIiKS50cmltKCkpKSB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBvbGQgPSBlOyBicmVhazsKICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICBpZiAob2xkID09IG51bGwgJiYgaWQubGVuZ3RoKCkgPiAwKSBvbGQgPSBQZXJzb25hQ2FyZC5nZXQoYywgaWQpOwogICAgICAgICAgICAgICAgICAgIGlmIChvbGQgPT0gbnVsbCkgewogICAgICAgICAgICAgICAgICAgICAgICBvLnJlbW92ZSgiYnVpbHRpbiIpOwogICAgICAgICAgICAgICAgICAgICAgICBQZXJzb25hQ2FyZC5zYXZlKGMsIG8pOwogICAgICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgICAgIFN0cmluZ1tdIGZpZWxkcyA9IHsic2lnbiIsICJ0cmFpdCIsICJxdWlyayIsICJjYWxsIiwgImF2YXRhciIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImF2YXRhcl9mcmFtZSIsICJwcm9tcHQiLCAidm9pY2VfcHJvbXB0IiwgInZvaWNlX2lkcyIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgInZvaWNlX3NhbXBsZSIsICJjb252SWQiLCAid2hvIn07CiAgICAgICAgICAgICAgICAgICAgICAgIGZvciAoU3RyaW5nIGYgOiBmaWVsZHMpIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIChvLmhhcyhmKSkgewogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHRyeSB7IG9sZC5wdXQoZiwgby5vcHQoZikpOyB9IGNhdGNoIChFeGNlcHRpb24gaWdub3JlZCkge30KICAgICAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgICAgICBvbGQucmVtb3ZlKCJidWlsdGluIik7CiAgICAgICAgICAgICAgICAgICAgICAgIFBlcnNvbmFDYXJkLnNhdmUoYywgb2xkKTsKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgUGVyc29uYUNhcmQuc3luY0FsbChjKTsKICAgICAgICAgICAgLy8gUGVyc29uYSBjYXJkcyAoYW5kIHRoZWlyIHdobyBrZXlzKSBhcmUgbm93IGZpbmFsOyBpbXBvcnQgdGhlCiAgICAgICAgICAgIC8vIHJvbGUtc2NvcGVkIHJvd3MgYWZ0ZXJ3YXJkcyBzbyBubyBzZWNvbmQgcmVtYXAgY2FuIGRlc3luYyB0aGVtLgogICAgICAgICAgICByZXMgPSBMb2NhbE1pZ3JhdGlvbi5pbXBvcnRQYWNrYWdlKGMsIHJvb3QpOwogICAgICAgICAgICAvLyBPbGQgcGFja2FnZXMgY2FycmllZCBhdmF0YXJfPGlkPi5qcGcgYnV0IG5vIHBhdGggZmllbGRzLCBhbmQgdGhlaXIKICAgICAgICAgICAgLy8gcGVyc29uYSBjb252SWRzIGNvdWxkIHBvaW50IGF0IGFuIG9ic29sZXRlIGNvbnZlcnNhdGlvbiBpZC4KICAgICAgICAgICAgYmluZE1lZGlhUGF0aHMoYywgcm9vdCk7CiAgICAgICAgICAgIEpTT05PYmplY3QgcGx1Z2lucyA9IHJvb3Qub3B0SlNPTk9iamVjdCgicGx1Z2lucyIpOwogICAgICAgICAgICBpZiAocGx1Z2lucyAhPSBudWxsKSBMb2NhbFBsdWdpbnMuc2F2ZShjLCBwbHVnaW5zKTsKICAgICAgICAgICAgSlNPTk9iamVjdCBzZXR0aW5ncyA9IHJvb3Qub3B0SlNPTk9iamVjdCgic2V0dGluZ3MiKTsKICAgICAgICAgICAgaWYgKHNldHRpbmdzICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIFN0cmluZyBvbGREaXIgPSByb290Lm9wdFN0cmluZygibWVkaWFfZGlyIiwgIiIpOwogICAgICAgICAgICAgICAgU3RyaW5nIG5ld0RpciA9IGMuZ2V0RmlsZXNEaXIoKS5nZXRBYnNvbHV0ZVBhdGgoKTsKICAgICAgICAgICAgICAgIFNoYXJlZFByZWZlcmVuY2VzLkVkaXRvciBlZCA9IFN0b3JlLnAoYykuZWRpdCgpOwogICAgICAgICAgICAgICAgSlNPTkFycmF5IGtleXMgPSBzZXR0aW5ncy5uYW1lcygpOwogICAgICAgICAgICAgICAgZm9yIChpbnQgaSA9IDA7IGtleXMgIT0gbnVsbCAmJiBpIDwga2V5cy5sZW5ndGgoKTsgaSsrKSB7CiAgICAgICAgICAgICAgICAgICAgU3RyaW5nIGsgPSBrZXlzLm9wdFN0cmluZyhpKTsKICAgICAgICAgICAgICAgICAgICBpZiAoImxvY2FsX3Byb2FjdGl2ZSIuZXF1YWxzKGspKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIGVkLnB1dEJvb2xlYW4oaywgc2V0dGluZ3Mub3B0Qm9vbGVhbihrLCB0cnVlKSk7CiAgICAgICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICAgICAgU3RyaW5nIHYgPSBzZXR0aW5ncy5vcHRTdHJpbmcoaywgIiIpOwogICAgICAgICAgICAgICAgICAgICAgICBpZiAob2xkRGlyLmxlbmd0aCgpID4gMCAmJiAhb2xkRGlyLmVxdWFscyhuZXdEaXIpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJiYgdi5jb250YWlucyhvbGREaXIpKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgdiA9IHYucmVwbGFjZShvbGREaXIsIG5ld0Rpcik7CiAgICAgICAgICAgICAgICAgICAgICAgIGVkLnB1dFN0cmluZyhrLCB2KTsKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBlZC5hcHBseSgpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIC8vIE5vcm1hbGlzZSBldmVyeSBhYnNvbHV0ZSBtZWRpYSBwYXRoIG9uY2UsIGFmdGVyIHBlcnNvbmFzIGFuZAogICAgICAgICAgICAvLyBzZXR0aW5ncyBhcmUgcmVzdG9yZWQgKGhhbmRsZXMgcGhvbmUtdG8tcGhvbmUgcmVzdG9yZXMgdG9vKS4KICAgICAgICAgICAgU3RyaW5nIG9sZERpciA9IHJvb3Qub3B0U3RyaW5nKCJtZWRpYV9kaXIiLCAiIik7CiAgICAgICAgICAgIFN0cmluZyBuZXdEaXIgPSBjLmdldEZpbGVzRGlyKCkuZ2V0QWJzb2x1dGVQYXRoKCk7CiAgICAgICAgICAgIGlmIChvbGREaXIubGVuZ3RoKCkgPiAwICYmICFvbGREaXIuZXF1YWxzKG5ld0RpcikpIHsKICAgICAgICAgICAgICAgIFNoYXJlZFByZWZlcmVuY2VzIHByZWYgPSBTdG9yZS5wKGMpOwogICAgICAgICAgICAgICAgU2hhcmVkUHJlZmVyZW5jZXMuRWRpdG9yIGVkID0gcHJlZi5lZGl0KCk7CiAgICAgICAgICAgICAgICBmb3IgKE1hcC5FbnRyeTxTdHJpbmcsID8+IGUgOiBwcmVmLmdldEFsbCgpLmVudHJ5U2V0KCkpIHsKICAgICAgICAgICAgICAgICAgICBpZiAoZS5nZXRWYWx1ZSgpIGluc3RhbmNlb2YgU3RyaW5nKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIFN0cmluZyB2ID0gKFN0cmluZykgZS5nZXRWYWx1ZSgpOwogICAgICAgICAgICAgICAgICAgICAgICBpZiAodi5jb250YWlucyhvbGREaXIpKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgZWQucHV0U3RyaW5nKGUuZ2V0S2V5KCksIHYucmVwbGFjZShvbGREaXIsIG5ld0RpcikpOwogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGVkLmFwcGx5KCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgQXZhdGFyLmludmFsaWRhdGUoKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZSkgewogICAgICAgICAgICBMb2NhbExvZy5lcnJvcihjLCAiUkVTVE9SRSIsIGUpOwogICAgICAgICAgICByZXR1cm4gcmVzICsgIu+8iOmFjee9ruaBouWkjemDqOWIhuWHuumUme+8miIgKyBlLmdldE1lc3NhZ2UoKSArICLvvIkiOwogICAgICAgIH0KICAgICAgICBMb2NhbExvZy5yZWNvcmQoYywgIlJFU1RPUkUiLCAiYmFja3VwIC0+ICIgKyByZXMpOwogICAgICAgIHJldHVybiByZXM7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgbG9uZyBNQVhfSU1BR0VfQllURVMgPSAyMEwgKiAxMDI0ICogMTAyNDsKCiAgICBwcml2YXRlIHN0YXRpYyBib29sZWFuIGlzSW1hZ2UoRmlsZSBmKSB7CiAgICAgICAgU3RyaW5nIG4gPSBmLmdldE5hbWUoKS50b0xvd2VyQ2FzZShqYXZhLnV0aWwuTG9jYWxlLlJPT1QpOwogICAgICAgIHJldHVybiBuLmVuZHNXaXRoKCIuanBnIikgfHwgbi5lbmRzV2l0aCgiLmpwZWciKQogICAgICAgICAgICAgICAgfHwgbi5lbmRzV2l0aCgiLnBuZyIpIHx8IG4uZW5kc1dpdGgoIi53ZWJwIik7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYm9vbGVhbiBpc1NhbXBsZShGaWxlIGYpIHsKICAgICAgICBTdHJpbmcgbiA9IGYuZ2V0TmFtZSgpLnRvTG93ZXJDYXNlKGphdmEudXRpbC5Mb2NhbGUuUk9PVCk7CiAgICAgICAgcmV0dXJuIG4uZW5kc1dpdGgoIi5tcDMiKSB8fCBuLmVuZHNXaXRoKCIud2F2Iik7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYm9vbGVhbiBpc01lZGlhTmFtZShTdHJpbmcgbmFtZSkgewogICAgICAgIFN0cmluZyBuID0gbmFtZS50b0xvd2VyQ2FzZShqYXZhLnV0aWwuTG9jYWxlLlJPT1QpOwogICAgICAgIC8vIEF2YXRhcnMsIGRyYXdlciBjb3Zlci9zdGFnZSwgZGlhcnkgY2FyZCBiYWNrZ3JvdW5kLCBncm91cCBhdmF0YXJzLgogICAgICAgIHJldHVybiBpc0ltYWdlKG5ldyBGaWxlKG4pKSAmJiAobi5zdGFydHNXaXRoKCJhdmF0YXIiKQogICAgICAgICAgICAgICAgfHwgbi5lcXVhbHMoInVzZXJfYXZhdGFyLmpwZyIpIHx8IG4uZXF1YWxzKCJkcmF3ZXJfY292ZXIuanBnIikKICAgICAgICAgICAgICAgIHx8IG4uZXF1YWxzKCJzdGFnZV9iZy5qcGciKSB8fCBuLmVxdWFscygic2hvdy5qcGciKQogICAgICAgICAgICAgICAgfHwgbi5lcXVhbHMoImRpYXJ5X2NhcmRfYmcuanBnIikgfHwgbi5zdGFydHNXaXRoKCJncm91cF9hdmF0YXJfIikpOwogICAgfQoKICAgIC8qKiBDb2xsZWN0IHJlZmVyZW5jZWQgYXZhdGFyIC8gY292ZXIgLyBiYWNrZ3JvdW5kIGltYWdlcyBwbHVzIGdlbmVyYXRlZCBtZWRpYS4KICAgICAqICBTdGlja2VyIGZpbGVzIChzdGlja2Vycy8gYW5kIHRoZSBzdGtfIGNvcGllcyBzZW50IGludG8gY2hhdCkgYXJlIGV4Y2x1ZGVkOgogICAgICogIHRoZSB1c2VyJ3Mgc3RpY2tlciBsaWJyYXJ5IGlzIHJlLWltcG9ydGFibGUgYW5kIHN0YXlzIG91dCBvZiBiYWNrdXBzLiAqLwogICAgcHJpdmF0ZSBzdGF0aWMgSlNPTk9iamVjdCBjb2xsZWN0TWVkaWEoQ29udGV4dCBjKSB7CiAgICAgICAgSlNPTk9iamVjdCBvdXQgPSBuZXcgSlNPTk9iamVjdCgpOwogICAgICAgIEZpbGUgYmFzZSA9IGMuZ2V0RmlsZXNEaXIoKTsKICAgICAgICB0cnkgewogICAgICAgICAgICBGaWxlW10gcm9vdEZpbGVzID0gYmFzZS5saXN0RmlsZXMoKTsKICAgICAgICAgICAgaWYgKHJvb3RGaWxlcyAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICBmb3IgKEZpbGUgZiA6IHJvb3RGaWxlcykgewogICAgICAgICAgICAgICAgICAgIGlmIChmLmdldE5hbWUoKS5zdGFydHNXaXRoKCJzdGtfIikpIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgICAgIGlmIChmLmlzRmlsZSgpICYmIGlzTWVkaWFOYW1lKGYuZ2V0TmFtZSgpKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgJiYgZi5sZW5ndGgoKSA+IDAgJiYgZi5sZW5ndGgoKSA8PSBNQVhfSU1BR0VfQllURVMpCiAgICAgICAgICAgICAgICAgICAgICAgIG91dC5wdXQoZi5nZXROYW1lKCksIGVuY29kZShmKSk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgRmlsZVtdIHN1YkRpcnMgPSB7IG5ldyBGaWxlKGJhc2UsICJib3RfYXZhdGFyIiksCiAgICAgICAgICAgICAgICAgICAgbmV3IEZpbGUoYmFzZSwgImZpbGVzX3NlbnQiKSwgbmV3IEZpbGUoYmFzZSwgVm9pY2VDbG9uZS5ESVIpLAogICAgICAgICAgICAgICAgICAgIG5ldyBGaWxlKGJhc2UsICJnZW5lcmF0ZWQiKSB9OwogICAgICAgICAgICBmb3IgKEZpbGUgZGlyIDogc3ViRGlycykgewogICAgICAgICAgICAgICAgRmlsZVtdIGZzID0gZGlyLmxpc3RGaWxlcygpOwogICAgICAgICAgICAgICAgaWYgKGZzID09IG51bGwpIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgYm9vbGVhbiBzYW1wbGVzID0gVm9pY2VDbG9uZS5ESVIuZXF1YWxzKGRpci5nZXROYW1lKCkpOwogICAgICAgICAgICAgICAgYm9vbGVhbiBnZW4gPSAiZ2VuZXJhdGVkIi5lcXVhbHMoZGlyLmdldE5hbWUoKSk7CiAgICAgICAgICAgICAgICBmb3IgKEZpbGUgZiA6IGZzKSB7CiAgICAgICAgICAgICAgICAgICAgaWYgKGYuZ2V0TmFtZSgpLnN0YXJ0c1dpdGgoInN0a18iKSkgY29udGludWU7CiAgICAgICAgICAgICAgICAgICAgYm9vbGVhbiBvayA9IHNhbXBsZXMgPyBpc1NhbXBsZShmKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgOiAoZ2VuID8gKGlzSW1hZ2UoZikKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfHwgQ2hhdE1lZGlhLmlzVmlkZW9OYW1lKGYuZ2V0TmFtZSgpKSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA6IGlzSW1hZ2UoZikpOwogICAgICAgICAgICAgICAgICAgIGlmIChmLmlzRmlsZSgpICYmIG9rCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAmJiBmLmxlbmd0aCgpID4gMCAmJiBmLmxlbmd0aCgpIDw9IE1BWF9JTUFHRV9CWVRFUykKICAgICAgICAgICAgICAgICAgICAgICAgb3V0LnB1dChkaXIuZ2V0TmFtZSgpICsgIi8iICsgZi5nZXROYW1lKCksIGVuY29kZShmKSk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gaWdub3JlZCkge30KICAgICAgICByZXR1cm4gb3V0OwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIFN0cmluZyBlbmNvZGUoRmlsZSBmKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBGaWxlSW5wdXRTdHJlYW0gZmkgPSBuZXcgRmlsZUlucHV0U3RyZWFtKGYpOwogICAgICAgIGJ5dGVbXSBidWYgPSBuZXcgYnl0ZVsoaW50KSBmLmxlbmd0aCgpXTsKICAgICAgICBpbnQgb2ZmID0gMDsKICAgICAgICB3aGlsZSAob2ZmIDwgYnVmLmxlbmd0aCkgewogICAgICAgICAgICBpbnQgbiA9IGZpLnJlYWQoYnVmLCBvZmYsIGJ1Zi5sZW5ndGggLSBvZmYpOwogICAgICAgICAgICBpZiAobiA8IDApIGJyZWFrOwogICAgICAgICAgICBvZmYgKz0gbjsKICAgICAgICB9CiAgICAgICAgZmkuY2xvc2UoKTsKICAgICAgICByZXR1cm4gQmFzZTY0LmVuY29kZVRvU3RyaW5nKGJ1ZiwgMCwgb2ZmLCBCYXNlNjQuTk9fV1JBUCk7CiAgICB9CgogICAgLyoqIFdyaXRlIGJhY2tlZC11cCBpbWFnZXMgYmFjayBhbmQgcmV3cml0ZSBvbGQgYWJzb2x1dGUgcGF0aHMgaWYgbmVlZGVkLiAqLwogICAgcHJpdmF0ZSBzdGF0aWMgdm9pZCByZXN0b3JlTWVkaWEoQ29udGV4dCBjLCBKU09OT2JqZWN0IHJvb3QpIHsKICAgICAgICBKU09OT2JqZWN0IG1lZGlhID0gcm9vdC5vcHRKU09OT2JqZWN0KCJtZWRpYSIpOwogICAgICAgIFN0cmluZyBuZXdEaXIgPSBjLmdldEZpbGVzRGlyKCkuZ2V0QWJzb2x1dGVQYXRoKCk7CiAgICAgICAgaWYgKG1lZGlhICE9IG51bGwpIHsKICAgICAgICAgICAgSlNPTkFycmF5IG5hbWVzID0gbWVkaWEubmFtZXMoKTsKICAgICAgICAgICAgZm9yIChpbnQgaSA9IDA7IG5hbWVzICE9IG51bGwgJiYgaSA8IG5hbWVzLmxlbmd0aCgpOyBpKyspIHsKICAgICAgICAgICAgICAgIFN0cmluZyByZWwgPSBuYW1lcy5vcHRTdHJpbmcoaSk7CiAgICAgICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgICAgIGJ5dGVbXSBiID0gQmFzZTY0LmRlY29kZShtZWRpYS5vcHRTdHJpbmcocmVsKSwgQmFzZTY0Lk5PX1dSQVApOwogICAgICAgICAgICAgICAgICAgIEZpbGUgb3V0ID0gbmV3IEZpbGUobmV3RGlyLCByZWwpOwogICAgICAgICAgICAgICAgICAgIEZpbGUgcGFyZW50ID0gb3V0LmdldFBhcmVudEZpbGUoKTsKICAgICAgICAgICAgICAgICAgICBpZiAocGFyZW50ICE9IG51bGwpIHBhcmVudC5ta2RpcnMoKTsKICAgICAgICAgICAgICAgICAgICBGaWxlT3V0cHV0U3RyZWFtIGZvID0gbmV3IEZpbGVPdXRwdXRTdHJlYW0ob3V0KTsKICAgICAgICAgICAgICAgICAgICBmby53cml0ZShiKTsKICAgICAgICAgICAgICAgICAgICBmby5jbG9zZSgpOwogICAgICAgICAgICAgICAgfSBjYXRjaCAoRXhjZXB0aW9uIGlnbm9yZWQpIHt9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgQXZhdGFyLmludmFsaWRhdGUoKTsKICAgIH0KCiAgICAvKiogUmVzdG9yZSBvd25lci1sZXZlbCBpbWFnZSBwYXRocyB3aGVuIHRoZSBwYWNrYWdlIG9taXR0ZWQgdGhlbS4gKi8KICAgIHByaXZhdGUgc3RhdGljIHZvaWQgYmluZFVzZXJNZWRpYVBhdGhzKENvbnRleHQgYywgSlNPTk9iamVjdCByb290KSB7CiAgICAgICAgSlNPTk9iamVjdCBtZWRpYSA9IHJvb3Qub3B0SlNPTk9iamVjdCgibWVkaWEiKTsKICAgICAgICBpZiAobWVkaWEgPT0gbnVsbCkgcmV0dXJuOwogICAgICAgIFN0cmluZyBkaXIgPSBjLmdldEZpbGVzRGlyKCkuZ2V0QWJzb2x1dGVQYXRoKCk7CiAgICAgICAgU2hhcmVkUHJlZmVyZW5jZXMgcCA9IFN0b3JlLnAoYyk7CiAgICAgICAgU2hhcmVkUHJlZmVyZW5jZXMuRWRpdG9yIGVkID0gcC5lZGl0KCk7CiAgICAgICAgU3RyaW5nW11bXSBwYWlycyA9IHsKICAgICAgICAgICAgeyJhdmF0YXIuanBnIiwgImF2YXRhcl9wYXRoIn0sCiAgICAgICAgICAgIHsidXNlcl9hdmF0YXIuanBnIiwgIm1lX2F2YXRhcl9wYXRoIn0sCiAgICAgICAgICAgIHsiZHJhd2VyX2NvdmVyLmpwZyIsICJkcmF3ZXJfY292ZXJfcGF0aCJ9LAogICAgICAgICAgICB7InNob3cuanBnIiwgImRyYXdlcl9zaG93X3BhdGgifSwKICAgICAgICAgICAgeyJzdGFnZV9iZy5qcGciLCAic3RhZ2VfYmdfcGF0aCJ9CiAgICAgICAgfTsKICAgICAgICBmb3IgKFN0cmluZ1tdIHBhaXIgOiBwYWlycykgewogICAgICAgICAgICBpZiAoIW1lZGlhLmhhcyhwYWlyWzBdKSkgY29udGludWU7CiAgICAgICAgICAgIFN0cmluZyBjdXIgPSBwLmdldFN0cmluZyhwYWlyWzFdLCAiIik7CiAgICAgICAgICAgIGlmIChjdXIubGVuZ3RoKCkgPT0gMCB8fCAhbmV3IEZpbGUoY3VyKS5pc0ZpbGUoKSkKICAgICAgICAgICAgICAgIGVkLnB1dFN0cmluZyhwYWlyWzFdLCBuZXcgRmlsZShkaXIsIHBhaXJbMF0pLmdldEFic29sdXRlUGF0aCgpKTsKICAgICAgICB9CiAgICAgICAgZWQuYXBwbHkoKTsKICAgIH0KCiAgICAvKioKICAgICAqIFJlYnVpbGQgYXZhdGFyIGJpbmRpbmdzIGZyb20gbWVkaWEgZmlsZSBuYW1lcy4gTGVnYWN5IHBhY2thZ2VzIHN0b3JlCiAgICAgKiBhdmF0YXJfPGNvbnZlcnNhdGlvbklkPi5qcGcgd2hpbGUgbGVhdmluZyBwZXJzb25hc1tdLmF2YXRhciBhbmQKICAgICAqIGNvbnZlcnNhdGlvbnNbXS5ib3RfYXZhdGFyIGVtcHR5LCBhbmQgdGhlaXIgcGVyc29uYSBjb252SWRzIGNhbiBiZWxvbmcgdG8KICAgICAqIGFuIG9sZGVyIHNldCBvZiBjb252ZXJzYXRpb25zLiBSZWJpbmQgYm90aCB3aXRob3V0IHRvdWNoaW5nIG5ld2VyIGRhdGEuCiAgICAgKi8KICAgIHByaXZhdGUgc3RhdGljIHZvaWQgYmluZE1lZGlhUGF0aHMoQ29udGV4dCBjLCBKU09OT2JqZWN0IHJvb3QpIHsKICAgICAgICBKU09OT2JqZWN0IG1lZGlhID0gcm9vdC5vcHRKU09OT2JqZWN0KCJtZWRpYSIpOwogICAgICAgIGlmIChtZWRpYSA9PSBudWxsKSByZXR1cm47CiAgICAgICAgU3RyaW5nIGRpciA9IGMuZ2V0RmlsZXNEaXIoKS5nZXRBYnNvbHV0ZVBhdGgoKTsKICAgICAgICBKU09OQXJyYXkgbmFtZXMgPSBtZWRpYS5uYW1lcygpOwogICAgICAgIGphdmEudXRpbC5MaXN0PFN0cmluZz4gYXZhdGFyS2V5cyA9IG5ldyBqYXZhLnV0aWwuQXJyYXlMaXN0PFN0cmluZz4oKTsKICAgICAgICBmb3IgKGludCBpID0gMDsgbmFtZXMgIT0gbnVsbCAmJiBpIDwgbmFtZXMubGVuZ3RoKCk7IGkrKykgewogICAgICAgICAgICBTdHJpbmcgcmVsID0gbmFtZXMub3B0U3RyaW5nKGkpOwogICAgICAgICAgICBpZiAocmVsLnN0YXJ0c1dpdGgoImF2YXRhcl8iKSAmJiByZWwuZW5kc1dpdGgoIi5qcGciKSkgewogICAgICAgICAgICAgICAgU3RyaW5nIGtleSA9IHJlbC5zdWJzdHJpbmcoImF2YXRhcl8iLmxlbmd0aCgpLCByZWwubGVuZ3RoKCkgLSA0KTsKICAgICAgICAgICAgICAgIGlmIChrZXkubGVuZ3RoKCkgPiAwKSBhdmF0YXJLZXlzLmFkZChrZXkpOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGlmIChhdmF0YXJLZXlzLmlzRW1wdHkoKSkgcmV0dXJuOwoKICAgICAgICAvLyAxLiBBbGlnbiBwZXJzb25hIGNhcmRzIHRvIGEgcmVhbCBjb252ZXJzYXRpb24gb2YgdGhlIHNhbWUgbmFtZS4KICAgICAgICBKU09OQXJyYXkgY29udnMgPSBTdG9yZS5jb252ZXJzYXRpb25zKGMpOwogICAgICAgIGphdmEudXRpbC5NYXA8U3RyaW5nLCBTdHJpbmc+IHRpdGxlVG9JZCA9CiAgICAgICAgICAgICAgICBuZXcgamF2YS51dGlsLkhhc2hNYXA8U3RyaW5nLCBTdHJpbmc+KCk7CiAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBjb252cy5sZW5ndGgoKTsgaSsrKSB7CiAgICAgICAgICAgIEpTT05PYmplY3QgY28gPSBjb252cy5vcHRKU09OT2JqZWN0KGkpOwogICAgICAgICAgICBpZiAoY28gPT0gbnVsbCkgY29udGludWU7CiAgICAgICAgICAgIFN0cmluZyBpZCA9IGNvLm9wdFN0cmluZygiaWQiLCAiIik7CiAgICAgICAgICAgIFN0cmluZyB0aXRsZSA9IGNvLm9wdFN0cmluZygidGl0bGUiLCAiIikudHJpbSgpOwogICAgICAgICAgICBpZiAoaWQubGVuZ3RoKCkgPiAwICYmIHRpdGxlLmxlbmd0aCgpID4gMCAmJiAhdGl0bGVUb0lkLmNvbnRhaW5zS2V5KHRpdGxlKSkKICAgICAgICAgICAgICAgIHRpdGxlVG9JZC5wdXQodGl0bGUsIGlkKTsKICAgICAgICB9CiAgICAgICAgSlNPTkFycmF5IGNhcmRzID0gUGVyc29uYUNhcmQuYWxsKGMpOwogICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgY2FyZHMubGVuZ3RoKCk7IGkrKykgewogICAgICAgICAgICBKU09OT2JqZWN0IGNhcmQgPSBjYXJkcy5vcHRKU09OT2JqZWN0KGkpOwogICAgICAgICAgICBpZiAoY2FyZCA9PSBudWxsKSBjb250aW51ZTsKICAgICAgICAgICAgU3RyaW5nIHJlYWxJZCA9IHRpdGxlVG9JZC5nZXQoY2FyZC5vcHRTdHJpbmcoIm5hbWUiLCAiIikudHJpbSgpKTsKICAgICAgICAgICAgU3RyaW5nIGNpZCA9IGNhcmQub3B0U3RyaW5nKCJjb252SWQiLCAiIik7CiAgICAgICAgICAgIGlmIChyZWFsSWQgIT0gbnVsbCAmJiByZWFsSWQubGVuZ3RoKCkgPiAwCiAgICAgICAgICAgICAgICAgICAgJiYgIXJlYWxJZC5lcXVhbHMoY2lkKSAmJiBTdG9yZS5jb252ZXJzYXRpb24oYywgY2lkKSA9PSBudWxsKSB7CiAgICAgICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgICAgIGNhcmQucHV0KCJjb252SWQiLCByZWFsSWQpOwogICAgICAgICAgICAgICAgICAgIFBlcnNvbmFDYXJkLnNhdmUoYywgY2FyZCk7CiAgICAgICAgICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gaWdub3JlZCkge30KICAgICAgICAgICAgfQogICAgICAgIH0KCiAgICAgICAgLy8gMi4gQmluZCBlYWNoIGF2YXRhcl88aWQ+LmpwZyB0byBpdHMgY29udmVyc2F0aW9uIGFuZCBwZXJzb25hIGNhcmQuCiAgICAgICAgY2FyZHMgPSBQZXJzb25hQ2FyZC5hbGwoYyk7CiAgICAgICAgZm9yIChTdHJpbmcga2V5IDogYXZhdGFyS2V5cykgewogICAgICAgICAgICBGaWxlIGYgPSBuZXcgRmlsZShkaXIsICJhdmF0YXJfIiArIGtleSArICIuanBnIik7CiAgICAgICAgICAgIGlmICghZi5pc0ZpbGUoKSkgY29udGludWU7CiAgICAgICAgICAgIFN0cmluZyBwYXRoID0gZi5nZXRBYnNvbHV0ZVBhdGgoKTsKICAgICAgICAgICAgSlNPTk9iamVjdCBjbyA9IFN0b3JlLmNvbnZlcnNhdGlvbihjLCBrZXkpOwogICAgICAgICAgICBpZiAoY28gIT0gbnVsbCAmJiBTdG9yZS5ib3RBdmF0YXJQYXRoKGMsIGtleSkubGVuZ3RoKCkgPT0gMCkKICAgICAgICAgICAgICAgIFN0b3JlLnNldEJvdEF2YXRhclBhdGgoYywga2V5LCBwYXRoKTsKICAgICAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBjYXJkcy5sZW5ndGgoKTsgaSsrKSB7CiAgICAgICAgICAgICAgICBKU09OT2JqZWN0IGNhcmQgPSBjYXJkcy5vcHRKU09OT2JqZWN0KGkpOwogICAgICAgICAgICAgICAgaWYgKGNhcmQgPT0gbnVsbCkgY29udGludWU7CiAgICAgICAgICAgICAgICBib29sZWFuIG1hdGNoID0ga2V5LmVxdWFscyhjYXJkLm9wdFN0cmluZygid2hvIiwgIiIpKQogICAgICAgICAgICAgICAgICAgICAgICB8fCBrZXkuZXF1YWxzKGNhcmQub3B0U3RyaW5nKCJpZCIsICIiKSkKICAgICAgICAgICAgICAgICAgICAgICAgfHwga2V5LmVxdWFscyhjYXJkLm9wdFN0cmluZygiY29udklkIiwgIiIpKTsKICAgICAgICAgICAgICAgIGlmICghbWF0Y2ggJiYgY28gIT0gbnVsbCkgewogICAgICAgICAgICAgICAgICAgIFN0cmluZyB0aXRsZSA9IGNvLm9wdFN0cmluZygidGl0bGUiLCAiIikudHJpbSgpOwogICAgICAgICAgICAgICAgICAgIGlmICh0aXRsZS5sZW5ndGgoKSA+IDAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICYmIHRpdGxlLmVxdWFscyhjYXJkLm9wdFN0cmluZygibmFtZSIsICIiKS50cmltKCkpKQogICAgICAgICAgICAgICAgICAgICAgICBtYXRjaCA9IHRydWU7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBpZiAobWF0Y2ggJiYgY2FyZC5vcHRTdHJpbmcoImF2YXRhciIsICIiKS5sZW5ndGgoKSA9PSAwKSB7CiAgICAgICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICAgICAgY2FyZC5wdXQoImF2YXRhciIsIHBhdGgpOwogICAgICAgICAgICAgICAgICAgICAgICBQZXJzb25hQ2FyZC5zYXZlKGMsIGNhcmQpOwogICAgICAgICAgICAgICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBpZ25vcmVkKSB7fQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIFBlcnNvbmFDYXJkLnN5bmNBbGwoYyk7CiAgICAgICAgQXZhdGFyLmludmFsaWRhdGUoKTsKICAgIH0KfQo=
+package com.weavestars.app;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Base64;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Arrays;
+import java.util.Map;
+
+/**
+ * Phone-to-phone backup of the local brain's data (no media files).
+ *
+ * Produces a single JSON package in Download containing conversations,
+ * diary, moments, mood, memories, star map, group chats, persona cards and
+ * plugin settings. API keys are deliberately excluded from the package.
+ */
+public final class LocalBackup {
+    private LocalBackup() {}
+    public static final String AUTO_FILE = "xlx_backup_auto.json";
+    public static final String AUTO_ON = "local_auto_backup";
+    public static final String LAST_AUTO = "last_auto_backup";
+    private static final long DAY = 24L * 3600L * 1000L;
+
+    private static final String[] SAFE_SETTINGS = {
+            "local_base_url", "local_model", "local_asr_model", "local_tts_model",
+            "local_tts_voice", "local_tts_mode", "local_voice_base_url",
+            "local_voice_protocol", "local_voice_ids",
+            "local_voice_sample",
+            "local_balance_url", "local_proactive", "local_mode",
+            // Identity, profile, appearance and media paths: without these a
+            // fresh phone restores the JSON but loses every avatar and setting.
+            "theme", "night_mode", "font_size", "wallpaper_on",
+            "tint_accent", "tint_dark", "tint_primary",
+            "profile", "nickname", "avatar_path",
+            "drawer_cover_path", "drawer_show_path", "stage_bg_path",
+            "me_avatar_frame", "bot_avatar_frame"
+    };
+
+    public static String fileName() {
+        return "xlx_backup_" + new SimpleDateFormat("yyyyMMdd_HHmm", Locale.CHINA)
+                .format(new Date()) + ".json";
+    }
+
+    /** Full data snapshot of the local brain (no API keys). */
+    public static JSONObject snapshot(Context c) throws Exception {
+        JSONObject root = LocalMigration.exportPackage(c);
+        root.put("backup_format", "xlx-phone-backup-v1");
+        root.put("backup_at", System.currentTimeMillis());
+        root.put("media_dir", c.getFilesDir().getAbsolutePath());
+        root.put("media", collectMedia(c));
+        root.put("personas", PersonaCard.all(c));
+        JSONObject plugins = LocalPlugins.config(c);
+        root.put("plugins", plugins);
+        SharedPreferences pref = Store.p(c);
+        JSONObject settings = new JSONObject();
+        for (Map.Entry<String, ?> e : pref.getAll().entrySet()) {
+            String k = e.getKey();
+            if (!(e.getValue() instanceof String)) continue;
+            if (!k.startsWith("me_") && !Arrays.asList(SAFE_SETTINGS).contains(k))
+                continue;
+            String v = (String) e.getValue();
+            if (v.length() > 0) settings.put(k, v);
+        }
+        settings.put("local_proactive", pref.getBoolean("local_proactive", true));
+        root.put("settings", settings);
+        return root;
+    }
+
+    /** Write the snapshot to Download via MediaStore and return its path. */
+    public static String write(Context c) throws Exception {
+        JSONObject root = snapshot(c);
+        String raw = root.toString();
+        String path = LocalFiles.writeDownload(c, fileName(), raw);
+        String summary = "已打包 " + path + "（" + (raw.length() / 1024) + " KB）";
+        JSONObject lb = root.optJSONObject("local_brain");
+        JSONArray diary = lb == null ? null : lb.optJSONArray("diary");
+        JSONArray stars = root.optJSONArray("starmap");
+        LocalLog.record(c, "BACKUP", summary + " diary="
+                + (diary == null ? 0 : diary.length())
+                + " starmap=" + (stars == null ? 0 : stars.length()));
+        return summary;
+    }
+
+    /** Daily automatic backup that always overwrites the same file, no API keys. */
+    public static String writeAuto(Context c) throws Exception {
+        JSONObject root = snapshot(c);
+        String raw = root.toString();
+        LocalFiles.deleteDownload(c, AUTO_FILE);
+        String path = LocalFiles.writeDownload(c, AUTO_FILE, raw);
+        Store.p(c).edit().putLong(LAST_AUTO, System.currentTimeMillis()).apply();
+        String summary = "已自动备份 " + path + "（" + (raw.length() / 1024) + " KB）";
+        LocalLog.record(c, "BACKUP/AUTO", summary);
+        return summary;
+    }
+
+    /** Called by the 15-minute tick and on app start; at most once per 24h. */
+    public static void autoTick(Context c) {
+        try {
+            if (!Store.p(c).getBoolean(AUTO_ON, true)) return;
+            long last = Store.p(c).getLong(LAST_AUTO, 0L);
+            if (last > 0 && System.currentTimeMillis() - last < DAY) return;
+            writeAuto(c);
+        } catch (Exception e) {
+            LocalLog.error(c, "BACKUP/AUTO", e);
+        }
+    }
+
+    public static String autoSummary(Context c) {
+        long last = Store.p(c).getLong(LAST_AUTO, 0L);
+        if (last <= 0) return "尚未自动备份";
+        return "上次自动备份：" + new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA)
+                .format(new Date(last));
+    }
+
+    /** Read the newest manual backup package from Download; null if none. */
+    public static String latestJson(Context c) {
+        return LocalFiles.readDownload(c, "xlx_backup_", AUTO_FILE);
+    }
+
+    /** Restore a backup package (data + persona cards + plugins + settings). */
+    public static String restoreJson(Context c, String json) {
+        if (json == null || json.length() < 2) return "没找到备份包";
+        JSONObject root;
+        try { root = new JSONObject(json); }
+        catch (Exception e) { return "备份包读不出来或格式不对"; }
+        String res = "";
+        try {
+            // Write images back before path-bearing settings so both old and
+            // new absolute paths get normalised to this phone's filesDir.
+            restoreMedia(c, root);
+            bindUserMediaPaths(c, root);
+            JSONArray personas = root.optJSONArray("personas");
+            if (personas != null) {
+                for (int i = 0; i < personas.length(); i++) {
+                    JSONObject o = personas.optJSONObject(i);
+                    if (o == null) continue;
+                    String id = o.optString("id", "");
+                    String name = o.optString("name", "").trim();
+                    JSONObject old = null;
+                    JSONArray cards = PersonaCard.all(c);
+                    for (int j = 0; j < cards.length(); j++) {
+                        JSONObject e = cards.optJSONObject(j);
+                        if (e != null && name.length() > 0
+                                && name.equals(e.optString("name", "").trim())) {
+                            old = e; break;
+                        }
+                    }
+                    if (old == null && id.length() > 0) old = PersonaCard.get(c, id);
+                    if (old == null) {
+                        o.remove("builtin");
+                        PersonaCard.save(c, o);
+                    } else {
+                        String[] fields = {"sign", "trait", "quirk", "call", "avatar",
+                                "avatar_frame", "prompt", "voice_prompt", "voice_ids",
+                                "voice_sample", "convId", "who"};
+                        for (String f : fields) {
+                            if (o.has(f)) {
+                                try { old.put(f, o.opt(f)); } catch (Exception ignored) {}
+                            }
+                        }
+                        old.remove("builtin");
+                        PersonaCard.save(c, old);
+                    }
+                }
+            }
+            PersonaCard.syncAll(c);
+            // Persona cards (and their who keys) are now final; import the
+            // role-scoped rows afterwards so no second remap can desync them.
+            res = LocalMigration.importPackage(c, root);
+            // Old packages carried avatar_<id>.jpg but no path fields, and their
+            // persona convIds could point at an obsolete conversation id.
+            bindMediaPaths(c, root);
+            JSONObject plugins = root.optJSONObject("plugins");
+            if (plugins != null) LocalPlugins.save(c, plugins);
+            JSONObject settings = root.optJSONObject("settings");
+            if (settings != null) {
+                String oldDir = root.optString("media_dir", "");
+                String newDir = c.getFilesDir().getAbsolutePath();
+                SharedPreferences.Editor ed = Store.p(c).edit();
+                JSONArray keys = settings.names();
+                for (int i = 0; keys != null && i < keys.length(); i++) {
+                    String k = keys.optString(i);
+                    if ("local_proactive".equals(k)) {
+                        ed.putBoolean(k, settings.optBoolean(k, true));
+                    } else {
+                        String v = settings.optString(k, "");
+                        if (oldDir.length() > 0 && !oldDir.equals(newDir)
+                                && v.contains(oldDir))
+                            v = v.replace(oldDir, newDir);
+                        ed.putString(k, v);
+                    }
+                }
+                ed.apply();
+            }
+            // Normalise every absolute media path once, after personas and
+            // settings are restored (handles phone-to-phone restores too).
+            String oldDir = root.optString("media_dir", "");
+            String newDir = c.getFilesDir().getAbsolutePath();
+            if (oldDir.length() > 0 && !oldDir.equals(newDir)) {
+                SharedPreferences pref = Store.p(c);
+                SharedPreferences.Editor ed = pref.edit();
+                for (Map.Entry<String, ?> e : pref.getAll().entrySet()) {
+                    if (e.getValue() instanceof String) {
+                        String v = (String) e.getValue();
+                        if (v.contains(oldDir))
+                            ed.putString(e.getKey(), v.replace(oldDir, newDir));
+                    }
+                }
+                ed.apply();
+            }
+            Avatar.invalidate();
+        } catch (Exception e) {
+            LocalLog.error(c, "RESTORE", e);
+            return res + "（配置恢复部分出错：" + e.getMessage() + "）";
+        }
+        LocalLog.record(c, "RESTORE", "backup -> " + res);
+        return res;
+    }
+
+    private static final long MAX_IMAGE_BYTES = 20L * 1024 * 1024;
+
+    private static boolean isImage(File f) {
+        String n = f.getName().toLowerCase(java.util.Locale.ROOT);
+        return n.endsWith(".jpg") || n.endsWith(".jpeg")
+                || n.endsWith(".png") || n.endsWith(".webp");
+    }
+
+    private static boolean isSample(File f) {
+        String n = f.getName().toLowerCase(java.util.Locale.ROOT);
+        return n.endsWith(".mp3") || n.endsWith(".wav");
+    }
+
+    private static boolean isMediaName(String name) {
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        // Avatars, drawer cover/stage, diary card background, group avatars.
+        return isImage(new File(n)) && (n.startsWith("avatar")
+                || n.equals("user_avatar.jpg") || n.equals("drawer_cover.jpg")
+                || n.equals("stage_bg.jpg") || n.equals("show.jpg")
+                || n.equals("diary_card_bg.jpg") || n.startsWith("group_avatar_"));
+    }
+
+    /** Collect referenced avatar / cover / background images plus generated media.
+     *  Sticker files (stickers/ and the stk_ copies sent into chat) are excluded:
+     *  the user's sticker library is re-importable and stays out of backups. */
+    private static JSONObject collectMedia(Context c) {
+        JSONObject out = new JSONObject();
+        File base = c.getFilesDir();
+        try {
+            File[] rootFiles = base.listFiles();
+            if (rootFiles != null) {
+                for (File f : rootFiles) {
+                    if (f.getName().startsWith("stk_")) continue;
+                    if (f.isFile() && isMediaName(f.getName())
+                            && f.length() > 0 && f.length() <= MAX_IMAGE_BYTES)
+                        out.put(f.getName(), encode(f));
+                }
+            }
+            File[] subDirs = { new File(base, "bot_avatar"),
+                    new File(base, "files_sent"), new File(base, VoiceClone.DIR),
+                    new File(base, "generated") };
+            for (File dir : subDirs) {
+                File[] fs = dir.listFiles();
+                if (fs == null) continue;
+                boolean samples = VoiceClone.DIR.equals(dir.getName());
+                boolean gen = "generated".equals(dir.getName());
+                for (File f : fs) {
+                    if (f.getName().startsWith("stk_")) continue;
+                    boolean ok = samples ? isSample(f)
+                            : (gen ? (isImage(f)
+                                    || ChatMedia.isVideoName(f.getName()))
+                                   : isImage(f));
+                    if (f.isFile() && ok
+                            && f.length() > 0 && f.length() <= MAX_IMAGE_BYTES)
+                        out.put(dir.getName() + "/" + f.getName(), encode(f));
+                }
+            }
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    private static String encode(File f) throws Exception {
+        FileInputStream fi = new FileInputStream(f);
+        byte[] buf = new byte[(int) f.length()];
+        int off = 0;
+        while (off < buf.length) {
+            int n = fi.read(buf, off, buf.length - off);
+            if (n < 0) break;
+            off += n;
+        }
+        fi.close();
+        return Base64.encodeToString(buf, 0, off, Base64.NO_WRAP);
+    }
+
+    /** Write backed-up images back and rewrite old absolute paths if needed. */
+    private static void restoreMedia(Context c, JSONObject root) {
+        JSONObject media = root.optJSONObject("media");
+        String newDir = c.getFilesDir().getAbsolutePath();
+        if (media != null) {
+            JSONArray names = media.names();
+            for (int i = 0; names != null && i < names.length(); i++) {
+                String rel = names.optString(i);
+                try {
+                    byte[] b = Base64.decode(media.optString(rel), Base64.NO_WRAP);
+                    File out = new File(newDir, rel);
+                    File parent = out.getParentFile();
+                    if (parent != null) parent.mkdirs();
+                    FileOutputStream fo = new FileOutputStream(out);
+                    fo.write(b);
+                    fo.close();
+                } catch (Exception ignored) {}
+            }
+        }
+        Avatar.invalidate();
+    }
+
+    /** Restore owner-level image paths when the package omitted them. */
+    private static void bindUserMediaPaths(Context c, JSONObject root) {
+        JSONObject media = root.optJSONObject("media");
+        if (media == null) return;
+        String dir = c.getFilesDir().getAbsolutePath();
+        SharedPreferences p = Store.p(c);
+        SharedPreferences.Editor ed = p.edit();
+        String[][] pairs = {
+            {"avatar.jpg", "avatar_path"},
+            {"user_avatar.jpg", "me_avatar_path"},
+            {"drawer_cover.jpg", "drawer_cover_path"},
+            {"show.jpg", "drawer_show_path"},
+            {"stage_bg.jpg", "stage_bg_path"}
+        };
+        for (String[] pair : pairs) {
+            if (!media.has(pair[0])) continue;
+            String cur = p.getString(pair[1], "");
+            if (cur.length() == 0 || !new File(cur).isFile())
+                ed.putString(pair[1], new File(dir, pair[0]).getAbsolutePath());
+        }
+        ed.apply();
+    }
+
+    /**
+     * Rebuild avatar bindings from media file names. Legacy packages store
+     * avatar_<conversationId>.jpg while leaving personas[].avatar and
+     * conversations[].bot_avatar empty, and their persona convIds can belong to
+     * an older set of conversations. Rebind both without touching newer data.
+     */
+    private static void bindMediaPaths(Context c, JSONObject root) {
+        JSONObject media = root.optJSONObject("media");
+        if (media == null) return;
+        String dir = c.getFilesDir().getAbsolutePath();
+        JSONArray names = media.names();
+        java.util.List<String> avatarKeys = new java.util.ArrayList<String>();
+        for (int i = 0; names != null && i < names.length(); i++) {
+            String rel = names.optString(i);
+            if (rel.startsWith("avatar_") && rel.endsWith(".jpg")) {
+                String key = rel.substring("avatar_".length(), rel.length() - 4);
+                if (key.length() > 0) avatarKeys.add(key);
+            }
+        }
+        if (avatarKeys.isEmpty()) return;
+
+        // 1. Align persona cards to a real conversation of the same name.
+        JSONArray convs = Store.conversations(c);
+        java.util.Map<String, String> titleToId =
+                new java.util.HashMap<String, String>();
+        for (int i = 0; i < convs.length(); i++) {
+            JSONObject co = convs.optJSONObject(i);
+            if (co == null) continue;
+            String id = co.optString("id", "");
+            String title = co.optString("title", "").trim();
+            if (id.length() > 0 && title.length() > 0 && !titleToId.containsKey(title))
+                titleToId.put(title, id);
+        }
+        JSONArray cards = PersonaCard.all(c);
+        for (int i = 0; i < cards.length(); i++) {
+            JSONObject card = cards.optJSONObject(i);
+            if (card == null) continue;
+            String realId = titleToId.get(card.optString("name", "").trim());
+            String cid = card.optString("convId", "");
+            if (realId != null && realId.length() > 0
+                    && !realId.equals(cid) && Store.conversation(c, cid) == null) {
+                try {
+                    card.put("convId", realId);
+                    PersonaCard.save(c, card);
+                } catch (Exception ignored) {}
+            }
+        }
+
+        // 2. Bind each avatar_<id>.jpg to its conversation and persona card.
+        cards = PersonaCard.all(c);
+        for (String key : avatarKeys) {
+            File f = new File(dir, "avatar_" + key + ".jpg");
+            if (!f.isFile()) continue;
+            String path = f.getAbsolutePath();
+            JSONObject co = Store.conversation(c, key);
+            if (co != null && Store.botAvatarPath(c, key).length() == 0)
+                Store.setBotAvatarPath(c, key, path);
+            for (int i = 0; i < cards.length(); i++) {
+                JSONObject card = cards.optJSONObject(i);
+                if (card == null) continue;
+                boolean match = key.equals(card.optString("who", ""))
+                        || key.equals(card.optString("id", ""))
+                        || key.equals(card.optString("convId", ""));
+                if (!match && co != null) {
+                    String title = co.optString("title", "").trim();
+                    if (title.length() > 0
+                            && title.equals(card.optString("name", "").trim()))
+                        match = true;
+                }
+                if (match && card.optString("avatar", "").length() == 0) {
+                    try {
+                        card.put("avatar", path);
+                        PersonaCard.save(c, card);
+                    } catch (Exception ignored) {}
+                }
+            }
+        }
+        PersonaCard.syncAll(c);
+        Avatar.invalidate();
+    }
+}

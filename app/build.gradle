@@ -1,1 +1,83 @@
-cGx1Z2lucyB7DQogICAgaWQgJ2NvbS5hbmRyb2lkLmFwcGxpY2F0aW9uJw0KfQ0KDQphbmRyb2lkIHsNCiAgICBuYW1lc3BhY2UgJ2NvbS53ZWF2ZXN0YXJzLmFwcCcNCiAgICBjb21waWxlU2RrIDM1DQogICAgYnVpbGRUb29sc1ZlcnNpb24gJzM1LjAuMScNCg0KICAgIGRlZmF1bHRDb25maWcgew0KICAgICAgICBhcHBsaWNhdGlvbklkICdjb20ud2VhdmVzdGFycy5hcHAnDQogICAgICAgIC8vIDI0IGlzIHRoZSBmbG9vciBvZiBjb20uZ2l0aHViLlFXRUEwOmxpcXVpZGdsYXNzICh0aGUgZG9jayBsZW5zKS4gSXQgaXMNCiAgICAgICAgLy8gYWxzbyB0aGUgbGFzdCBBbmRyb2lkIHZlcnNpb24gdGhpcyBhcHAgc3RpbGwgcnVucyBvbiBmb3IgcHJhY3RpY2FsDQogICAgICAgIC8vIHB1cnBvc2VzOiBBUEkgMjEtMjMgY292ZXJzIHByZS0yMDE2IGRldmljZXMgb25seS4NCiAgICAgICAgbWluU2RrIDI0DQogICAgICAgIC8vIEtlZXAgdGhlIHNhbWUgdGFyZ2V0IGFzIHRoZSBsZWdhY3kgaGFuZC1yb2xsZWQgYnVpbGQuIFJhaXNpbmcgaXQgdG8gMzUNCiAgICAgICAgLy8gY2hhbmdlcyBydW50aW1lIGJlaGF2aW91ciAoZm9yZWdyb3VuZCBzZXJ2aWNlcywgbWVkaWEgcGVybWlzc2lvbnMpIGFuZA0KICAgICAgICAvLyBpcyBhIHNlcGFyYXRlIGRlY2lzaW9uIGZyb20gbWlncmF0aW5nIHRoZSBidWlsZCBzeXN0ZW0uDQogICAgICAgIHRhcmdldFNkayAyOA0KICAgICAgICB2ZXJzaW9uQ29kZSA5NQ0KICAgICAgICB2ZXJzaW9uTmFtZSAnMS4wLjk1Jw0KICAgIH0NCg0KICAgIHNpZ25pbmdDb25maWdzIHsNCiAgICAgICAgcmVsZWFzZSB7DQogICAgICAgICAgICBkZWYgbG9jYWxQcm9wcyA9IG5ldyBQcm9wZXJ0aWVzKCkNCiAgICAgICAgICAgIGRlZiBsb2NhbEZpbGUgPSByb290UHJvamVjdC5maWxlKCdsb2NhbC5wcm9wZXJ0aWVzJykNCiAgICAgICAgICAgIGlmIChsb2NhbEZpbGUuZXhpc3RzKCkpIHsNCiAgICAgICAgICAgICAgICBsb2NhbEZpbGUud2l0aElucHV0U3RyZWFtIHsgbG9jYWxQcm9wcy5sb2FkKGl0KSB9DQogICAgICAgICAgICB9DQogICAgICAgICAgICBzdG9yZUZpbGUgZmlsZSgnLi4va2V5c3RvcmUvd2VhdmVzdGFycy5rZXlzdG9yZScpDQogICAgICAgICAgICBzdG9yZVBhc3N3b3JkIFN5c3RlbS5nZXRlbnYoJ1dFQVZFU1RBUlNfU1RPUkVfUEFTU1dPUkQnKQ0KICAgICAgICAgICAgICAgICAgICA/OiBsb2NhbFByb3BzLmdldFByb3BlcnR5KCd3ZWF2ZXN0YXJzLnN0b3JlUGFzc3dvcmQnLCAnJykNCiAgICAgICAgICAgIGtleUFsaWFzICd3ZWF2ZXN0YXJzJw0KICAgICAgICAgICAga2V5UGFzc3dvcmQgU3lzdGVtLmdldGVudignV0VBVkVTVEFSU19LRVlfUEFTU1dPUkQnKQ0KICAgICAgICAgICAgICAgICAgICA/OiBsb2NhbFByb3BzLmdldFByb3BlcnR5KCd3ZWF2ZXN0YXJzLmtleVBhc3N3b3JkJywgJycpDQogICAgICAgIH0NCiAgICB9DQoNCiAgICBidWlsZFR5cGVzIHsNCiAgICAgICAgZGVidWcgew0KICAgICAgICAgICAgc2lnbmluZ0NvbmZpZyBzaWduaW5nQ29uZmlncy5yZWxlYXNlDQogICAgICAgIH0NCiAgICAgICAgcmVsZWFzZSB7DQogICAgICAgICAgICBzaWduaW5nQ29uZmlnIHNpZ25pbmdDb25maWdzLnJlbGVhc2UNCiAgICAgICAgICAgIG1pbmlmeUVuYWJsZWQgZmFsc2UNCiAgICAgICAgICAgIHNocmlua1Jlc291cmNlcyBmYWxzZQ0KICAgICAgICB9DQogICAgfQ0KDQogICAgLy8gU291cmNlIHRyZWUgbGl2ZXMgaW5zaWRlIHRoaXMgbW9kdWxlIChhcHAvKSwgc28gQUdQIGNhbiBrZWVwIGl0cw0KICAgIC8vIGluY3JlbWVudGFsIEphdmEgY29tcGlsYXRpb24gc25hcHNob3QgYmV0d2VlbiBidWlsZHMuDQogICAgc291cmNlU2V0cyB7DQogICAgICAgIG1haW4gew0KICAgICAgICAgICAgbWFuaWZlc3Quc3JjRmlsZSAnQW5kcm9pZE1hbmlmZXN0LnhtbCcNCiAgICAgICAgICAgIGphdmEuc3JjRGlycyA9IFsnc3JjJ10NCiAgICAgICAgICAgIHJlcy5zcmNEaXJzID0gWydyZXMnXQ0KICAgICAgICAgICAgYXNzZXRzLnNyY0RpcnMgPSBbJ2Fzc2V0cyddDQogICAgICAgIH0NCiAgICB9DQoNCiAgICBjb21waWxlT3B0aW9ucyB7DQogICAgICAgIHNvdXJjZUNvbXBhdGliaWxpdHkgSmF2YVZlcnNpb24uVkVSU0lPTl8xXzgNCiAgICAgICAgdGFyZ2V0Q29tcGF0aWJpbGl0eSBKYXZhVmVyc2lvbi5WRVJTSU9OXzFfOA0KICAgIH0NCg0KICAgIGxpbnQgew0KICAgICAgICBhYm9ydE9uRXJyb3IgZmFsc2UNCiAgICB9DQoNCiAgICBhcHBsaWNhdGlvblZhcmlhbnRzLmFsbCB7IHZhcmlhbnQgLT4NCiAgICAgICAgdmFyaWFudC5vdXRwdXRzLmFsbCB7IG91dHB1dCAtPg0KICAgICAgICAgICAgb3V0cHV0RmlsZU5hbWUgPSAnd2VhdmVzdGFycy5hcGsnDQogICAgICAgIH0NCiAgICB9DQp9DQoNCmRlcGVuZGVuY2llcyB7DQogICAgLy8gUmVhbCBTREYgcmVmcmFjdGlvbiArIHBoeXNpY2FsIGRpc3BlcnNpb24gZm9yIHRoZSBkb2NrLCBzdHJhaWdodCBpbnRvIHRoZQ0KICAgIC8vIFZpZXcgc3lzdGVtIChubyBDb21wb3NlKS4gQVBJIDMzKyBydW5zIHRoZSBBR1NMIGxlbnMgcGlwZWxpbmU7IGJlbG93IHRoYXQNCiAgICAvLyBpdCBmYWxscyBiYWNrIHRvIHRoZSBDKysgYmx1ci9hYmVycmF0aW9uIG9uZS4NCiAgICBpbXBsZW1lbnRhdGlvbiAnY29tLmdpdGh1Yi5RV0VBMDpsaXF1aWRnbGFzczp2Mi4wLjExJw0KfQ0K
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.weavestars.app'
+    compileSdk 35
+    buildToolsVersion '35.0.1'
+
+    defaultConfig {
+        applicationId 'com.weavestars.app'
+        // 24 is the floor of com.github.QWEA0:liquidglass (the dock lens). It is
+        // also the last Android version this app still runs on for practical
+        // purposes: API 21-23 covers pre-2016 devices only.
+        minSdk 24
+        // Keep the same target as the legacy hand-rolled build. Raising it to 35
+        // changes runtime behaviour (foreground services, media permissions) and
+        // is a separate decision from migrating the build system.
+        targetSdk 28
+        versionCode 95
+        versionName '1.0.95'
+    }
+
+    signingConfigs {
+        release {
+            def localProps = new Properties()
+            def localFile = rootProject.file('local.properties')
+            if (localFile.exists()) {
+                localFile.withInputStream { localProps.load(it) }
+            }
+            storeFile file('../keystore/weavestars.keystore')
+            storePassword System.getenv('WEAVESTARS_STORE_PASSWORD')
+                    ?: localProps.getProperty('weavestars.storePassword', '')
+            keyAlias 'weavestars'
+            keyPassword System.getenv('WEAVESTARS_KEY_PASSWORD')
+                    ?: localProps.getProperty('weavestars.keyPassword', '')
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    // Source tree lives inside this module (app/), so AGP can keep its
+    // incremental Java compilation snapshot between builds.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = 'weavestars.apk'
+        }
+    }
+}
+
+dependencies {
+    // Real SDF refraction + physical dispersion for the dock, straight into the
+    // View system (no Compose). API 33+ runs the AGSL lens pipeline; below that
+    // it falls back to the C++ blur/aberration one.
+    implementation 'com.github.QWEA0:liquidglass:v2.0.11'
+}

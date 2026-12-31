@@ -1,1 +1,135 @@
-cGFja2FnZSBjb20ud2VhdmVzdGFycy5hcHA7CgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQ7CmltcG9ydCBqYXZhLmlvLkJ5dGVBcnJheU91dHB1dFN0cmVhbTsKaW1wb3J0IGphdmEuaW8uRmlsZTsKaW1wb3J0IGphdmEuaW8uRmlsZUlucHV0U3RyZWFtOwppbXBvcnQgamF2YS5pby5GaWxlT3V0cHV0U3RyZWFtOwppbXBvcnQgamF2YS5pby5JbnB1dFN0cmVhbTsKaW1wb3J0IGphdmEudXRpbC5BcnJheUxpc3Q7CmltcG9ydCBqYXZhLnV0aWwuTGlzdDsKaW1wb3J0IGphdmEudXRpbC56aXAuWmlwRW50cnk7CmltcG9ydCBqYXZhLnV0aWwuemlwLlppcElucHV0U3RyZWFtOwoKLyoqCiAqIExvY2FsIG1lZGlhIHN0b3JlIGZvciBpbWFnZXMsIHN0aWNrZXJzIGFuZCBhdHRhY2htZW50cy4KICogQWxsIGZpbGVzIGFyZSBmbGF0dGVuZWQgYnkgYmFzZW5hbWUgaW50byBmaWxlc0Rpci9tZWRpYSBzbyBsZWdhY3kgVVJMcwogKiAoaHR0cHM6Ly8uLi4vbWVkaWEvZm9vLmpwZywgL3N0aWNrZXIvZm9vLmdpZikgcmVzb2x2ZSB0byBvbmUgbG9jYWwgZmlsZS4KICovCnB1YmxpYyBmaW5hbCBjbGFzcyBMb2NhbE1lZGlhIHsKICAgIHByaXZhdGUgTG9jYWxNZWRpYSgpIHt9CgogICAgcHVibGljIHN0YXRpYyBmaW5hbCBTdHJpbmcgSU1QT1JUX1pJUCA9ICIvc2RjYXJkL0Rvd25sb2FkL3hseF9tZWRpYS56aXAiOwoKICAgIHB1YmxpYyBzdGF0aWMgRmlsZSBkaXIoQ29udGV4dCBjKSB7CiAgICAgICAgRmlsZSBkID0gbmV3IEZpbGUoYy5nZXRGaWxlc0RpcigpLCAibWVkaWEiKTsKICAgICAgICBpZiAoIWQuZXhpc3RzKCkpIGQubWtkaXJzKCk7CiAgICAgICAgcmV0dXJuIGQ7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBTdHJpbmcgYmFzZW5hbWUoU3RyaW5nIHBhdGhPclVybCkgewogICAgICAgIGlmIChwYXRoT3JVcmwgPT0gbnVsbCkgcmV0dXJuICIiOwogICAgICAgIFN0cmluZyBzID0gcGF0aE9yVXJsLnRyaW0oKTsKICAgICAgICBpbnQgcSA9IHMuaW5kZXhPZignPycpOwogICAgICAgIGlmIChxID4gMCkgcyA9IHMuc3Vic3RyaW5nKDAsIHEpOwogICAgICAgIGludCBzbGFzaCA9IE1hdGgubWF4KHMubGFzdEluZGV4T2YoJy8nKSwgcy5sYXN0SW5kZXhPZignXFwnKSk7CiAgICAgICAgaWYgKHNsYXNoID49IDApIHMgPSBzLnN1YnN0cmluZyhzbGFzaCArIDEpOwogICAgICAgIHJldHVybiBzOwogICAgfQoKICAgIC8qKiBSZXdyaXRlIGEgbWVkaWEgVVJMIGludG8gYSBsb2NhbCAvbWVkaWEvPG5hbWU+IHBhdGguICovCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyBub3JtYWxpemUoU3RyaW5nIHVybCkgewogICAgICAgIFN0cmluZyBuYW1lID0gYmFzZW5hbWUodXJsKTsKICAgICAgICBpZiAobmFtZS5sZW5ndGgoKSA9PSAwKSByZXR1cm4gdXJsOwogICAgICAgIHJldHVybiAiL21lZGlhLyIgKyBuYW1lOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgRmlsZSBmaW5kKENvbnRleHQgYywgU3RyaW5nIHBhdGhPclVybCkgewogICAgICAgIFN0cmluZyBuYW1lID0gYmFzZW5hbWUocGF0aE9yVXJsKTsKICAgICAgICBpZiAobmFtZS5sZW5ndGgoKSA9PSAwKSByZXR1cm4gbnVsbDsKICAgICAgICBGaWxlIGYgPSBuZXcgRmlsZShkaXIoYyksIG5hbWUpOwogICAgICAgIHJldHVybiBmLmV4aXN0cygpICYmIGYubGVuZ3RoKCkgPiAwID8gZiA6IG51bGw7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBieXRlW10gcmVhZChDb250ZXh0IGMsIFN0cmluZyBwYXRoT3JVcmwpIHsKICAgICAgICBGaWxlIGYgPSBmaW5kKGMsIHBhdGhPclVybCk7CiAgICAgICAgaWYgKGYgPT0gbnVsbCkgcmV0dXJuIG51bGw7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgRmlsZUlucHV0U3RyZWFtIGZpID0gbmV3IEZpbGVJbnB1dFN0cmVhbShmKTsKICAgICAgICAgICAgQnl0ZUFycmF5T3V0cHV0U3RyZWFtIG91dCA9IG5ldyBCeXRlQXJyYXlPdXRwdXRTdHJlYW0oKTsKICAgICAgICAgICAgYnl0ZVtdIGJ1ZiA9IG5ldyBieXRlWzgxOTJdOwogICAgICAgICAgICBpbnQgbjsKICAgICAgICAgICAgd2hpbGUgKChuID0gZmkucmVhZChidWYpKSA+IDApIG91dC53cml0ZShidWYsIDAsIG4pOwogICAgICAgICAgICBmaS5jbG9zZSgpOwogICAgICAgICAgICByZXR1cm4gb3V0LnRvQnl0ZUFycmF5KCk7CiAgICAgICAgfSBjYXRjaCAoRXhjZXB0aW9uIGUpIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgU3RyaW5nIHNhdmUoQ29udGV4dCBjLCBTdHJpbmcgbmFtZSwgYnl0ZVtdIGRhdGEpIHsKICAgICAgICBTdHJpbmcgc2FmZSA9IGJhc2VuYW1lKG5hbWUpOwogICAgICAgIGlmIChzYWZlLmxlbmd0aCgpID09IDApIHNhZmUgPSAiZmlsZV8iICsgU3lzdGVtLmN1cnJlbnRUaW1lTWlsbGlzKCk7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgRmlsZU91dHB1dFN0cmVhbSBmbyA9IG5ldyBGaWxlT3V0cHV0U3RyZWFtKG5ldyBGaWxlKGRpcihjKSwgc2FmZSkpOwogICAgICAgICAgICBmby53cml0ZShkYXRhKTsKICAgICAgICAgICAgZm8uY2xvc2UoKTsKICAgICAgICAgICAgcmV0dXJuICIvbWVkaWEvIiArIHNhZmU7CiAgICAgICAgfSBjYXRjaCAoRXhjZXB0aW9uIGUpIHsKICAgICAgICAgICAgcmV0dXJuICIiOwogICAgICAgIH0KICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyBtaW1lKFN0cmluZyBuYW1lKSB7CiAgICAgICAgU3RyaW5nIG4gPSBuYW1lLnRvTG93ZXJDYXNlKGphdmEudXRpbC5Mb2NhbGUuUk9PVCk7CiAgICAgICAgaWYgKG4uZW5kc1dpdGgoIi5wbmciKSkgcmV0dXJuICJpbWFnZS9wbmciOwogICAgICAgIGlmIChuLmVuZHNXaXRoKCIuZ2lmIikpIHJldHVybiAiaW1hZ2UvZ2lmIjsKICAgICAgICBpZiAobi5lbmRzV2l0aCgiLndlYnAiKSkgcmV0dXJuICJpbWFnZS93ZWJwIjsKICAgICAgICBpZiAobi5lbmRzV2l0aCgiLndhdiIpKSByZXR1cm4gImF1ZGlvL3dhdiI7CiAgICAgICAgaWYgKG4uZW5kc1dpdGgoIi5tcDMiKSkgcmV0dXJuICJhdWRpby9tcGVnIjsKICAgICAgICBpZiAobi5lbmRzV2l0aCgiLjNncCIpKSByZXR1cm4gInZpZGVvLzNncHAiOwogICAgICAgIHJldHVybiAiaW1hZ2UvanBlZyI7CiAgICB9CgogICAgLyoqIFVucGFjayB4bHhfbWVkaWEuemlwIChhc3NldHMvICsgYXR0YWNobWVudHMvKSBpbnRvIGZpbGVzRGlyL21lZGlhLiAqLwogICAgcHVibGljIHN0YXRpYyBTdHJpbmcgaW1wb3J0WmlwKENvbnRleHQgYykgewogICAgICAgIEZpbGUgemlwID0gbmV3IEZpbGUoSU1QT1JUX1pJUCk7CiAgICAgICAgaWYgKCF6aXAuZXhpc3RzKCkpIHJldHVybiAi5rKh5om+5Yiw5aqS5L2T5YyF77ya5oqKIHhseF9tZWRpYS56aXAg5pS+5YiwIERvd25sb2FkIOebruW9lSI7CiAgICAgICAgaW50IGNvdW50ID0gMDsKICAgICAgICBsb25nIGJ5dGVzID0gMDsKICAgICAgICBmaW5hbCBpbnQgbWF4RW50cmllcyA9IDMwMDA7CiAgICAgICAgZmluYWwgbG9uZyBtYXhCeXRlcyA9IDEwMjRMICogMTAyNCAqIDEwMjQ7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgWmlwSW5wdXRTdHJlYW0gemluID0gbmV3IFppcElucHV0U3RyZWFtKG5ldyBGaWxlSW5wdXRTdHJlYW0oemlwKSk7CiAgICAgICAgICAgIFppcEVudHJ5IGU7CiAgICAgICAgICAgIGJ5dGVbXSBidWYgPSBuZXcgYnl0ZVsxNjM4NF07CiAgICAgICAgICAgIHdoaWxlICgoZSA9IHppbi5nZXROZXh0RW50cnkoKSkgIT0gbnVsbCkgewogICAgICAgICAgICAgICAgaWYgKGUuaXNEaXJlY3RvcnkoKSkgY29udGludWU7CiAgICAgICAgICAgICAgICBpZiAoY291bnQgPj0gbWF4RW50cmllcyB8fCBieXRlcyA+IG1heEJ5dGVzKQogICAgICAgICAgICAgICAgICAgIHRocm93IG5ldyBFeGNlcHRpb24oIuWqkuS9k+WMhei2heWHuuWvvOWFpeS4iumZkCIpOwogICAgICAgICAgICAgICAgU3RyaW5nIG5hbWUgPSBiYXNlbmFtZShlLmdldE5hbWUoKSk7CiAgICAgICAgICAgICAgICBpZiAobmFtZS5sZW5ndGgoKSA9PSAwIHx8IG5hbWUuc3RhcnRzV2l0aCgiLiIpKSBjb250aW51ZTsKICAgICAgICAgICAgICAgIEZpbGUgb3V0ID0gbmV3IEZpbGUoZGlyKGMpLCBuYW1lKTsKICAgICAgICAgICAgICAgIEZpbGVPdXRwdXRTdHJlYW0gZm8gPSBuZXcgRmlsZU91dHB1dFN0cmVhbShvdXQpOwogICAgICAgICAgICAgICAgaW50IG47CiAgICAgICAgICAgICAgICB3aGlsZSAoKG4gPSB6aW4ucmVhZChidWYpKSA+IDApIHsKICAgICAgICAgICAgICAgICAgICBmby53cml0ZShidWYsIDAsIG4pOwogICAgICAgICAgICAgICAgICAgIGJ5dGVzICs9IG47CiAgICAgICAgICAgICAgICAgICAgaWYgKGJ5dGVzID4gbWF4Qnl0ZXMpIHsgZm8uY2xvc2UoKTsgdGhyb3cgbmV3IEV4Y2VwdGlvbigi5aqS5L2T5YyF6LaF5Ye65a+85YWl5LiK6ZmQIik7IH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGZvLmNsb3NlKCk7CiAgICAgICAgICAgICAgICB6aW4uY2xvc2VFbnRyeSgpOwogICAgICAgICAgICAgICAgY291bnQrKzsKICAgICAgICAgICAgfQogICAgICAgICAgICB6aW4uY2xvc2UoKTsKICAgICAgICAgICAgcmV0dXJuICLlt7Llr7zlhaUgIiArIGNvdW50ICsgIiDkuKrlqpLkvZPmlofku7bvvIgiICsgKGJ5dGVzIC8gMTA0ODU3NikgKyAiIE1C77yJIjsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZXgpIHsKICAgICAgICAgICAgcmV0dXJuICLlr7zlhaXlpLHotKXvvJoiICsgZXguZ2V0Q2xhc3MoKS5nZXRTaW1wbGVOYW1lKCkgKyAiICIgKyBleC5nZXRNZXNzYWdlKCk7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgaW50IGNvdW50KENvbnRleHQgYykgewogICAgICAgIEZpbGVbXSBmcyA9IGRpcihjKS5saXN0RmlsZXMoKTsKICAgICAgICByZXR1cm4gZnMgPT0gbnVsbCA/IDAgOiBmcy5sZW5ndGg7CiAgICB9Cn0K
+package com.weavestars.app;
+
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+/**
+ * Local media store for images, stickers and attachments.
+ * All files are flattened by basename into filesDir/media so legacy URLs
+ * (https://.../media/foo.jpg, /sticker/foo.gif) resolve to one local file.
+ */
+public final class LocalMedia {
+    private LocalMedia() {}
+
+    public static final String IMPORT_ZIP = "/sdcard/Download/xlx_media.zip";
+
+    public static File dir(Context c) {
+        File d = new File(c.getFilesDir(), "media");
+        if (!d.exists()) d.mkdirs();
+        return d;
+    }
+
+    public static String basename(String pathOrUrl) {
+        if (pathOrUrl == null) return "";
+        String s = pathOrUrl.trim();
+        int q = s.indexOf('?');
+        if (q > 0) s = s.substring(0, q);
+        int slash = Math.max(s.lastIndexOf('/'), s.lastIndexOf('\\'));
+        if (slash >= 0) s = s.substring(slash + 1);
+        return s;
+    }
+
+    /** Rewrite a media URL into a local /media/<name> path. */
+    public static String normalize(String url) {
+        String name = basename(url);
+        if (name.length() == 0) return url;
+        return "/media/" + name;
+    }
+
+    public static File find(Context c, String pathOrUrl) {
+        String name = basename(pathOrUrl);
+        if (name.length() == 0) return null;
+        File f = new File(dir(c), name);
+        return f.exists() && f.length() > 0 ? f : null;
+    }
+
+    public static byte[] read(Context c, String pathOrUrl) {
+        File f = find(c, pathOrUrl);
+        if (f == null) return null;
+        try {
+            FileInputStream fi = new FileInputStream(f);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = fi.read(buf)) > 0) out.write(buf, 0, n);
+            fi.close();
+            return out.toByteArray();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static String save(Context c, String name, byte[] data) {
+        String safe = basename(name);
+        if (safe.length() == 0) safe = "file_" + System.currentTimeMillis();
+        try {
+            FileOutputStream fo = new FileOutputStream(new File(dir(c), safe));
+            fo.write(data);
+            fo.close();
+            return "/media/" + safe;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    public static String mime(String name) {
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".gif")) return "image/gif";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".wav")) return "audio/wav";
+        if (n.endsWith(".mp3")) return "audio/mpeg";
+        if (n.endsWith(".3gp")) return "video/3gpp";
+        return "image/jpeg";
+    }
+
+    /** Unpack xlx_media.zip (assets/ + attachments/) into filesDir/media. */
+    public static String importZip(Context c) {
+        File zip = new File(IMPORT_ZIP);
+        if (!zip.exists()) return "没找到媒体包：把 xlx_media.zip 放到 Download 目录";
+        int count = 0;
+        long bytes = 0;
+        final int maxEntries = 3000;
+        final long maxBytes = 1024L * 1024 * 1024;
+        try {
+            ZipInputStream zin = new ZipInputStream(new FileInputStream(zip));
+            ZipEntry e;
+            byte[] buf = new byte[16384];
+            while ((e = zin.getNextEntry()) != null) {
+                if (e.isDirectory()) continue;
+                if (count >= maxEntries || bytes > maxBytes)
+                    throw new Exception("媒体包超出导入上限");
+                String name = basename(e.getName());
+                if (name.length() == 0 || name.startsWith(".")) continue;
+                File out = new File(dir(c), name);
+                FileOutputStream fo = new FileOutputStream(out);
+                int n;
+                while ((n = zin.read(buf)) > 0) {
+                    fo.write(buf, 0, n);
+                    bytes += n;
+                    if (bytes > maxBytes) { fo.close(); throw new Exception("媒体包超出导入上限"); }
+                }
+                fo.close();
+                zin.closeEntry();
+                count++;
+            }
+            zin.close();
+            return "已导入 " + count + " 个媒体文件（" + (bytes / 1048576) + " MB）";
+        } catch (Exception ex) {
+            return "导入失败：" + ex.getClass().getSimpleName() + " " + ex.getMessage();
+        }
+    }
+
+    public static int count(Context c) {
+        File[] fs = dir(c).listFiles();
+        return fs == null ? 0 : fs.length;
+    }
+}

@@ -1,1 +1,125 @@
-cGFja2FnZSBjb20ud2VhdmVzdGFycy5hcHA7DQoNCmltcG9ydCBhbmRyb2lkLmFwcC5Ob3RpZmljYXRpb247DQppbXBvcnQgYW5kcm9pZC5hcHAuTm90aWZpY2F0aW9uQ2hhbm5lbDsNCmltcG9ydCBhbmRyb2lkLmFwcC5Ob3RpZmljYXRpb25NYW5hZ2VyOw0KaW1wb3J0IGFuZHJvaWQuYXBwLlBlbmRpbmdJbnRlbnQ7DQppbXBvcnQgYW5kcm9pZC5hcHAuU2VydmljZTsNCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dDsNCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50Ow0KaW1wb3J0IGFuZHJvaWQub3MuQnVpbGQ7DQppbXBvcnQgYW5kcm9pZC5vcy5JQmluZGVyOw0KaW1wb3J0IGFuZHJvaWQub3MuTG9vcGVyOw0KaW1wb3J0IGFuZHJvaWQub3MuSGFuZGxlcjsNCmltcG9ydCBhbmRyb2lkLm9zLlBvd2VyTWFuYWdlcjsNCg0KLyoqDQogKiBGb3JlZ3JvdW5kIGtlZXAtYWxpdmUgc2VydmljZSBmb3IgdGhlIGxvY2FsIFFRYm90IFdlYlNvY2tldCBjb25uZWN0aW9ucy4NCiAqIEtlZXBzIHRoZSBhcHAgcHJvY2VzcyBhbGl2ZSB3aGlsZSB0aGUgYm90IGlzIHN3aXRjaGVkIG9uOyBhbGwgY2hhdCBzdGF0ZQ0KICogYW5kIGNyZWRlbnRpYWxzIHJlbWFpbiBvbiB0aGUgcGhvbmUuDQogKi8NCnB1YmxpYyBmaW5hbCBjbGFzcyBRUUJvdFNlcnZpY2UgZXh0ZW5kcyBTZXJ2aWNlIHsNCiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBTdHJpbmcgQ0hBTk5FTCA9ICJ3ZWF2ZXN0YXJzX3FxYm90IjsNCiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBpbnQgTk9USUZZX0lEID0gMHg1MTQyOw0KDQogICAgcHJpdmF0ZSBQb3dlck1hbmFnZXIuV2FrZUxvY2sgd2FrZUxvY2s7DQogICAgcHJpdmF0ZSBib29sZWFuIHJ1bm5pbmcgPSBmYWxzZTsNCiAgICBwcml2YXRlIGZpbmFsIEhhbmRsZXIgbWFpbiA9IG5ldyBIYW5kbGVyKExvb3Blci5nZXRNYWluTG9vcGVyKCkpOw0KICAgIHByaXZhdGUgZmluYWwgUnVubmFibGUgc3RhdHVzVGljayA9IG5ldyBSdW5uYWJsZSgpIHsNCiAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIHJ1bigpIHsNCiAgICAgICAgICAgIGlmICghUVFCb3RCcmlkZ2UuaXNPbihRUUJvdFNlcnZpY2UudGhpcykpIHsNCiAgICAgICAgICAgICAgICBzdG9wU2VsZigpOw0KICAgICAgICAgICAgICAgIHJldHVybjsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG5vdGlmeVN0YXR1cyhRUUJvdEJyaWRnZS5zdGF0dXMoKSk7DQogICAgICAgICAgICBtYWluLnBvc3REZWxheWVkKHRoaXMsIDMwMDBMKTsNCiAgICAgICAgfQ0KICAgIH07DQoNCiAgICAvKiogU3RhcnQgb3Igc3RvcCB0aGUgc2VydmljZSB0byBtYXRjaCB0aGUgc2F2ZWQgc3dpdGNoIGFuZCBib3QgbGlzdC4gKi8NCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgc3luYyhDb250ZXh0IGMpIHsNCiAgICAgICAgYm9vbGVhbiBvbiA9IFFRQm90QnJpZGdlLmlzT24oYykgJiYgUVFCb3RCcmlkZ2UuYm90cyhjKS5sZW5ndGgoKSA+IDA7DQogICAgICAgIEludGVudCBpID0gbmV3IEludGVudChjLCBRUUJvdFNlcnZpY2UuY2xhc3MpOw0KICAgICAgICBpZiAob24pIHsNCiAgICAgICAgICAgIGlmIChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gMjYpIGMuc3RhcnRGb3JlZ3JvdW5kU2VydmljZShpKTsNCiAgICAgICAgICAgIGVsc2UgYy5zdGFydFNlcnZpY2UoaSk7DQogICAgICAgIH0gZWxzZSB7DQogICAgICAgICAgICBRUUJvdEJyaWRnZS5zdG9wKCk7DQogICAgICAgICAgICBjLnN0b3BTZXJ2aWNlKGkpOw0KICAgICAgICB9DQogICAgfQ0KDQogICAgQE92ZXJyaWRlIHB1YmxpYyBpbnQgb25TdGFydENvbW1hbmQoSW50ZW50IGludGVudCwgaW50IGZsYWdzLCBpbnQgc3RhcnRJZCkgew0KICAgICAgICBpZiAoaW50ZW50ICE9IG51bGwgJiYgInN0b3AiLmVxdWFscyhpbnRlbnQuZ2V0QWN0aW9uKCkpKSB7DQogICAgICAgICAgICBzdG9wU2VsZigpOw0KICAgICAgICAgICAgcmV0dXJuIFNUQVJUX05PVF9TVElDS1k7DQogICAgICAgIH0NCiAgICAgICAgc3RhcnRGb3JlZ3JvdW5kKE5PVElGWV9JRCwgbm90aWZpY2F0aW9uKCJRUWJvdCDlkK/liqjkuK3igKYiKSk7DQogICAgICAgIGlmIChydW5uaW5nICYmIFFRQm90QnJpZGdlLmlzUnVubmluZygpKSB7DQogICAgICAgICAgICBtYWluLnJlbW92ZUNhbGxiYWNrcyhzdGF0dXNUaWNrKTsNCiAgICAgICAgICAgIHN0YXR1c1RpY2sucnVuKCk7DQogICAgICAgICAgICByZXR1cm4gU1RBUlRfU1RJQ0tZOw0KICAgICAgICB9DQogICAgICAgIHJ1bm5pbmcgPSB0cnVlOw0KICAgICAgICBQb3dlck1hbmFnZXIgcG0gPSAoUG93ZXJNYW5hZ2VyKSBnZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuUE9XRVJfU0VSVklDRSk7DQogICAgICAgIGlmIChwbSAhPSBudWxsKSB7DQogICAgICAgICAgICB3YWtlTG9jayA9IHBtLm5ld1dha2VMb2NrKFBvd2VyTWFuYWdlci5QQVJUSUFMX1dBS0VfTE9DSywNCiAgICAgICAgICAgICAgICAgICAgIldlYXZlU3RhcnM6cXFib3QiKTsNCiAgICAgICAgICAgIHRyeSB7IHdha2VMb2NrLmFjcXVpcmUoKTsgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHt9DQogICAgICAgIH0NCiAgICAgICAgUVFCb3RCcmlkZ2Uuc2V0TGlzdGVuZXIobmV3IFFRQm90QnJpZGdlLkxpc3RlbmVyKCkgew0KICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uU3RhdHVzKGZpbmFsIFN0cmluZyBzKSB7DQogICAgICAgICAgICAgICAgbWFpbi5wb3N0KG5ldyBSdW5uYWJsZSgpIHsNCiAgICAgICAgICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIHJ1bigpIHsgbm90aWZ5U3RhdHVzKHMpOyB9DQogICAgICAgICAgICAgICAgfSk7DQogICAgICAgICAgICB9DQogICAgICAgIH0pOw0KICAgICAgICBRUUJvdEJyaWRnZS5zdGFydCh0aGlzKTsNCiAgICAgICAgbWFpbi5yZW1vdmVDYWxsYmFja3Moc3RhdHVzVGljayk7DQogICAgICAgIHN0YXR1c1RpY2sucnVuKCk7DQogICAgICAgIHJldHVybiBTVEFSVF9TVElDS1k7DQogICAgfQ0KDQogICAgcHJpdmF0ZSB2b2lkIG5vdGlmeVN0YXR1cyhTdHJpbmcgcykgew0KICAgICAgICB0cnkgew0KICAgICAgICAgICAgTm90aWZpY2F0aW9uTWFuYWdlciBubSA9IChOb3RpZmljYXRpb25NYW5hZ2VyKQ0KICAgICAgICAgICAgICAgICAgICBnZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuTk9USUZJQ0FUSU9OX1NFUlZJQ0UpOw0KICAgICAgICAgICAgaWYgKG5tID09IG51bGwpIHJldHVybjsNCiAgICAgICAgICAgIGlmIChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gMjYpIHsNCiAgICAgICAgICAgICAgICBOb3RpZmljYXRpb25DaGFubmVsIGNoID0gbmV3IE5vdGlmaWNhdGlvbkNoYW5uZWwoQ0hBTk5FTCwNCiAgICAgICAgICAgICAgICAgICAgICAgICJRUWJvdCDov5DooYznirbmgIEiLCBOb3RpZmljYXRpb25NYW5hZ2VyLklNUE9SVEFOQ0VfTE9XKTsNCiAgICAgICAgICAgICAgICBjaC5zZXREZXNjcmlwdGlvbigi5omL5py65pys5ZywIFFRIOacuuWZqOS6uui/nuaOpeeKtuaAgSIpOw0KICAgICAgICAgICAgICAgIG5tLmNyZWF0ZU5vdGlmaWNhdGlvbkNoYW5uZWwoY2gpOw0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgbm0ubm90aWZ5KE5PVElGWV9JRCwgbm90aWZpY2F0aW9uKHMpKTsNCiAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHt9DQogICAgfQ0KDQogICAgcHJpdmF0ZSBOb3RpZmljYXRpb24gbm90aWZpY2F0aW9uKFN0cmluZyBzKSB7DQogICAgICAgIEludGVudCBvcGVuID0gbmV3IEludGVudCh0aGlzLCBNYWluQWN0aXZpdHkuY2xhc3MpOw0KICAgICAgICBvcGVuLmFkZEZsYWdzKEludGVudC5GTEFHX0FDVElWSVRZX05FV19UQVNLIHwgSW50ZW50LkZMQUdfQUNUSVZJVFlfQ0xFQVJfVE9QKTsNCiAgICAgICAgUGVuZGluZ0ludGVudCBwaSA9IFBlbmRpbmdJbnRlbnQuZ2V0QWN0aXZpdHkodGhpcywgMCwgb3BlbiwNCiAgICAgICAgICAgICAgICBQZW5kaW5nSW50ZW50LkZMQUdfVVBEQVRFX0NVUlJFTlQpOw0KICAgICAgICBOb3RpZmljYXRpb24uQnVpbGRlciBiID0gQnVpbGQuVkVSU0lPTi5TREtfSU5UID49IDI2DQogICAgICAgICAgICAgICAgPyBuZXcgTm90aWZpY2F0aW9uLkJ1aWxkZXIodGhpcywgQ0hBTk5FTCkNCiAgICAgICAgICAgICAgICA6IG5ldyBOb3RpZmljYXRpb24uQnVpbGRlcih0aGlzKTsNCiAgICAgICAgcmV0dXJuIGIuc2V0U21hbGxJY29uKFIubWlwbWFwLmljX2xhdW5jaGVyKQ0KICAgICAgICAgICAgICAgIC5zZXRDb250ZW50VGl0bGUoIlFRYm90IMK3IOacrOWcsOi/kOihjCIpDQogICAgICAgICAgICAgICAgLnNldENvbnRlbnRUZXh0KHMgPT0gbnVsbCA/ICLlt7LlkK/liqgiIDogcykNCiAgICAgICAgICAgICAgICAuc2V0T25nb2luZyh0cnVlKQ0KICAgICAgICAgICAgICAgIC5zZXRDb250ZW50SW50ZW50KHBpKQ0KICAgICAgICAgICAgICAgIC5idWlsZCgpOw0KICAgIH0NCg0KICAgIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvbkRlc3Ryb3koKSB7DQogICAgICAgIG1haW4ucmVtb3ZlQ2FsbGJhY2tzKHN0YXR1c1RpY2spOw0KICAgICAgICBydW5uaW5nID0gZmFsc2U7DQogICAgICAgIFFRQm90QnJpZGdlLnN0b3AoKTsNCiAgICAgICAgaWYgKHdha2VMb2NrICE9IG51bGwgJiYgd2FrZUxvY2suaXNIZWxkKCkpIHsNCiAgICAgICAgICAgIHRyeSB7IHdha2VMb2NrLnJlbGVhc2UoKTsgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHt9DQogICAgICAgIH0NCiAgICAgICAgc3VwZXIub25EZXN0cm95KCk7DQogICAgfQ0KDQogICAgQE92ZXJyaWRlIHB1YmxpYyBJQmluZGVyIG9uQmluZChJbnRlbnQgaW50ZW50KSB7IHJldHVybiBudWxsOyB9DQp9DQo=
+package com.weavestars.app;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.Handler;
+import android.os.PowerManager;
+
+/**
+ * Foreground keep-alive service for the local QQbot WebSocket connections.
+ * Keeps the app process alive while the bot is switched on; all chat state
+ * and credentials remain on the phone.
+ */
+public final class QQBotService extends Service {
+    private static final String CHANNEL = "weavestars_qqbot";
+    private static final int NOTIFY_ID = 0x5142;
+
+    private PowerManager.WakeLock wakeLock;
+    private boolean running = false;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable statusTick = new Runnable() {
+        @Override public void run() {
+            if (!QQBotBridge.isOn(QQBotService.this)) {
+                stopSelf();
+                return;
+            }
+            notifyStatus(QQBotBridge.status());
+            main.postDelayed(this, 3000L);
+        }
+    };
+
+    /** Start or stop the service to match the saved switch and bot list. */
+    public static void sync(Context c) {
+        boolean on = QQBotBridge.isOn(c) && QQBotBridge.bots(c).length() > 0;
+        Intent i = new Intent(c, QQBotService.class);
+        if (on) {
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
+            else c.startService(i);
+        } else {
+            QQBotBridge.stop();
+            c.stopService(i);
+        }
+    }
+
+    @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && "stop".equals(intent.getAction())) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        startForeground(NOTIFY_ID, notification("QQbot 启动中…"));
+        if (running && QQBotBridge.isRunning()) {
+            main.removeCallbacks(statusTick);
+            statusTick.run();
+            return START_STICKY;
+        }
+        running = true;
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (pm != null) {
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,
+                    "WeaveStars:qqbot");
+            try { wakeLock.acquire(); } catch (Throwable ignored) {}
+        }
+        QQBotBridge.setListener(new QQBotBridge.Listener() {
+            @Override public void onStatus(final String s) {
+                main.post(new Runnable() {
+                    @Override public void run() { notifyStatus(s); }
+                });
+            }
+        });
+        QQBotBridge.start(this);
+        main.removeCallbacks(statusTick);
+        statusTick.run();
+        return START_STICKY;
+    }
+
+    private void notifyStatus(String s) {
+        try {
+            NotificationManager nm = (NotificationManager)
+                    getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(CHANNEL,
+                        "QQbot 运行状态", NotificationManager.IMPORTANCE_LOW);
+                ch.setDescription("手机本地 QQ 机器人连接状态");
+                nm.createNotificationChannel(ch);
+            }
+            nm.notify(NOTIFY_ID, notification(s));
+        } catch (Throwable ignored) {}
+    }
+
+    private Notification notification(String s) {
+        Intent open = new Intent(this, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(this, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(this, CHANNEL)
+                : new Notification.Builder(this);
+        return b.setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("QQbot · 本地运行")
+                .setContentText(s == null ? "已启动" : s)
+                .setOngoing(true)
+                .setContentIntent(pi)
+                .build();
+    }
+
+    @Override public void onDestroy() {
+        main.removeCallbacks(statusTick);
+        running = false;
+        QQBotBridge.stop();
+        if (wakeLock != null && wakeLock.isHeld()) {
+            try { wakeLock.release(); } catch (Throwable ignored) {}
+        }
+        super.onDestroy();
+    }
+
+    @Override public IBinder onBind(Intent intent) { return null; }
+}

@@ -1,1 +1,166 @@
-cGFja2FnZSBjb20ud2VhdmVzdGFycy5hcHA7CgppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQ7CgppbXBvcnQgamF2YS5pby5GaWxlOwppbXBvcnQgamF2YS5pby5GaWxlSW5wdXRTdHJlYW07CmltcG9ydCBqYXZhLmlvLkZpbGVPdXRwdXRTdHJlYW07CmltcG9ydCBqYXZhLmlvLlByaW50V3JpdGVyOwppbXBvcnQgamF2YS5pby5TdHJpbmdXcml0ZXI7CgovKioKICogVGhlIGxhc3QgdW5jYXVnaHQgZXhjZXB0aW9uLCB3cml0dGVuIHRvIHByaXZhdGUgc3RvcmFnZS4KICoKICogVGhlIHVzZXIncyBwaG9uZSBpcyBub3Qgb24gYWRiLCBzbyBhIGNyYXNoIHVzZWQgdG8gbGVhdmUgbm90aGluZyBiZWhpbmQgYnV0CiAqICJpdCBjbG9zZWQiLiBLZWVwaW5nIHRoZSBzdGFjayBoZXJlIChhbmQgYSB0aHJlZS1saW5lIHN1bW1hcnkgb24gdGhlIHZlcnNpb24KICogcGFnZSkgbWFrZXMgdGhlIG5leHQgcmVwb3J0IGFjdGlvbmFibGUgaW5zdGVhZCBvZiBhIGd1ZXNzLgogKi8KcHVibGljIGZpbmFsIGNsYXNzIENyYXNoIHsKCiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBTdHJpbmcgRklMRSA9ICJjcmFzaF9sYXN0LnR4dCI7CgogICAgcHJpdmF0ZSBDcmFzaCgpIHt9CgogICAgLyoqIE5ldmVyIHRocm93czogYSByZWNvcmRlciB0aGF0IGNyYXNoZXMgd291bGQgaGlkZSB0aGUgcmVhbCBmYWlsdXJlLiAqLwogICAgcHVibGljIHN0YXRpYyB2b2lkIHJlY29yZChDb250ZXh0IGMsIFRocm93YWJsZSBlKSB7CiAgICAgICAgaWYgKGMgPT0gbnVsbCB8fCBlID09IG51bGwpIHJldHVybjsKICAgICAgICB0cnkgewogICAgICAgICAgICBTdHJpbmdXcml0ZXIgc3cgPSBuZXcgU3RyaW5nV3JpdGVyKCk7CiAgICAgICAgICAgIHN3LndyaXRlKG5ldyBqYXZhLnRleHQuU2ltcGxlRGF0ZUZvcm1hdCgieXl5eS1NTS1kZCBISDptbTpzcyIsCiAgICAgICAgICAgICAgICAgICAgamF2YS51dGlsLkxvY2FsZS5VUykuZm9ybWF0KG5ldyBqYXZhLnV0aWwuRGF0ZSgpKSk7CiAgICAgICAgICAgIHN3LndyaXRlKCJcbiIpOwogICAgICAgICAgICBlLnByaW50U3RhY2tUcmFjZShuZXcgUHJpbnRXcml0ZXIoc3cpKTsKICAgICAgICAgICAgYnl0ZVtdIGJ5dGVzID0gc3cudG9TdHJpbmcoKS5nZXRCeXRlcygiVVRGLTgiKTsKICAgICAgICAgICAgRmlsZSBmID0gbmV3IEZpbGUoYy5nZXRGaWxlc0RpcigpLCBGSUxFKTsKICAgICAgICAgICAgRmlsZU91dHB1dFN0cmVhbSBmb3MgPSBuZXcgRmlsZU91dHB1dFN0cmVhbShmKTsKICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgIGZvcy53cml0ZShieXRlcyk7CiAgICAgICAgICAgICAgICBmb3MuZmx1c2goKTsKICAgICAgICAgICAgfSBmaW5hbGx5IHsKICAgICAgICAgICAgICAgIGZvcy5jbG9zZSgpOwogICAgICAgICAgICB9CiAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHsKICAgICAgICB9CiAgICB9CgogICAgLyoqIFRpbWUgKyBleGNlcHRpb24gKyBmaXJzdCBhcHAgZnJhbWUsIG9yICIiIHdoZW4gdGhlIGxhc3QgcnVuIHdhcyBjbGVhbi4gKi8KICAgIHB1YmxpYyBzdGF0aWMgU3RyaW5nIHN1bW1hcnkoQ29udGV4dCBjKSB7CiAgICAgICAgaWYgKGMgPT0gbnVsbCkgcmV0dXJuICIiOwogICAgICAgIEZpbGUgZiA9IG5ldyBGaWxlKGMuZ2V0RmlsZXNEaXIoKSwgRklMRSk7CiAgICAgICAgaWYgKCFmLmlzRmlsZSgpIHx8IGYubGVuZ3RoKCkgPT0gMCkgcmV0dXJuICIiOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIGJ5dGVbXSBidWYgPSBuZXcgYnl0ZVsoaW50KSBNYXRoLm1pbihmLmxlbmd0aCgpLCA0MDk2KV07CiAgICAgICAgICAgIEZpbGVJbnB1dFN0cmVhbSBpbiA9IG5ldyBGaWxlSW5wdXRTdHJlYW0oZik7CiAgICAgICAgICAgIGludCBuOwogICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgbiA9IGluLnJlYWQoYnVmKTsKICAgICAgICAgICAgfSBmaW5hbGx5IHsKICAgICAgICAgICAgICAgIGluLmNsb3NlKCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKG4gPD0gMCkgcmV0dXJuICIiOwogICAgICAgICAgICBTdHJpbmdbXSBsaW5lcyA9IG5ldyBTdHJpbmcoYnVmLCAwLCBuLCAiVVRGLTgiKS5zcGxpdCgiXG4iKTsKICAgICAgICAgICAgU3RyaW5nQnVpbGRlciBzYiA9IG5ldyBTdHJpbmdCdWlsZGVyKCk7CiAgICAgICAgICAgIGlmIChsaW5lcy5sZW5ndGggPiAwKSBzYi5hcHBlbmQobGluZXNbMF0udHJpbSgpKTsKICAgICAgICAgICAgaW50IGFwcEZyYW1lcyA9IDA7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAxOyBpIDwgbGluZXMubGVuZ3RoICYmIHNiLmxlbmd0aCgpIDwgMzAwOyBpKyspIHsKICAgICAgICAgICAgICAgIFN0cmluZyBzID0gbGluZXNbaV0udHJpbSgpOwogICAgICAgICAgICAgICAgaWYgKHMubGVuZ3RoKCkgPT0gMCkgY29udGludWU7CiAgICAgICAgICAgICAgICBib29sZWFuIGhlYWQgPSBzLmNvbnRhaW5zKCJFeGNlcHRpb24iKSB8fCBzLmNvbnRhaW5zKCJFcnJvciIpCiAgICAgICAgICAgICAgICAgICAgICAgIHx8IHMuc3RhcnRzV2l0aCgiQ2F1c2VkIGJ5Iik7CiAgICAgICAgICAgICAgICBib29sZWFuIGFwcCA9IHMuc3RhcnRzV2l0aCgiYXQgY29tLndlYXZlc3RhcnMiKSAmJiBhcHBGcmFtZXMgPCAyOwogICAgICAgICAgICAgICAgaWYgKGhlYWQgfHwgYXBwKSB7CiAgICAgICAgICAgICAgICAgICAgaWYgKGFwcCkgYXBwRnJhbWVzKys7CiAgICAgICAgICAgICAgICAgICAgc2IuYXBwZW5kKCJcbiIpLmFwcGVuZChzKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICByZXR1cm4gc2IudG9TdHJpbmcoKTsKICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgZSkgewogICAgICAgICAgICByZXR1cm4gIiI7CiAgICAgICAgfQogICAgfQoKICAgIC8qKgogICAgICogV2h5IHRoZSBsYXN0IGZldyBwcm9jZXNzZXMgZW5kZWQsIHN0cmFpZ2h0IGZyb20gdGhlIHN5c3RlbS4KICAgICAqCiAgICAgKiBBIEphdmEgaGFuZGxlciBvbmx5IHNlZXMgSmF2YSBleGNlcHRpb25zOiBhbiBBTlIsIGEgbmF0aXZlIGNyYXNoIG9yIGEKICAgICAqIGxvdy1tZW1vcnkga2lsbCBsZWF2ZXMgbm90aGluZyBpbiBjcmFzaF9sYXN0LnR4dC4gQW5kcm9pZCAxMSsga2VlcHMgYQogICAgICogc2hvcnQgaGlzdG9yeSBwZXIgcGFja2FnZSwgd2hpY2ggdGVsbHMgdGhvc2UgY2FzZXMgYXBhcnQuCiAgICAgKi8KICAgIHB1YmxpYyBzdGF0aWMgU3RyaW5nIGV4aXRIaXN0b3J5KENvbnRleHQgYykgewogICAgICAgIGlmIChjID09IG51bGwgfHwgYW5kcm9pZC5vcy5CdWlsZC5WRVJTSU9OLlNES19JTlQgPCAzMCkgcmV0dXJuICIiOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIGFuZHJvaWQuYXBwLkFjdGl2aXR5TWFuYWdlciBhbSA9CiAgICAgICAgICAgICAgICAgICAgKGFuZHJvaWQuYXBwLkFjdGl2aXR5TWFuYWdlcikgYy5nZXRTeXN0ZW1TZXJ2aWNlKAogICAgICAgICAgICAgICAgICAgICAgICAgICAgQ29udGV4dC5BQ1RJVklUWV9TRVJWSUNFKTsKICAgICAgICAgICAgaWYgKGFtID09IG51bGwpIHJldHVybiAiIjsKICAgICAgICAgICAgamF2YS51dGlsLkxpc3Q8YW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mbz4gbGlzdCA9CiAgICAgICAgICAgICAgICAgICAgYW0uZ2V0SGlzdG9yaWNhbFByb2Nlc3NFeGl0UmVhc29ucyhjLmdldFBhY2thZ2VOYW1lKCksIDAsIDQpOwogICAgICAgICAgICBpZiAobGlzdCA9PSBudWxsIHx8IGxpc3QuaXNFbXB0eSgpKSByZXR1cm4gIiI7CiAgICAgICAgICAgIFN0cmluZ0J1aWxkZXIgc2IgPSBuZXcgU3RyaW5nQnVpbGRlcigpOwogICAgICAgICAgICBpbnQgc2hvd24gPSAwOwogICAgICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IGxpc3Quc2l6ZSgpICYmIHNob3duIDwgMzsgaSsrKSB7CiAgICAgICAgICAgICAgICBhbmRyb2lkLmFwcC5BcHBsaWNhdGlvbkV4aXRJbmZvIGluZm8gPSBsaXN0LmdldChpKTsKICAgICAgICAgICAgICAgIGlmIChpbmZvID09IG51bGwpIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgLy8gU2tpcCBhIGNsZWFuIGV4aXQgdGhyb3VnaCB0aGUgYmFjayBidXR0b246IGl0IGlzIG5vdCBhIGZhdWx0LgogICAgICAgICAgICAgICAgaWYgKGluZm8uZ2V0UmVhc29uKCkKICAgICAgICAgICAgICAgICAgICAgICAgPT0gYW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mby5SRUFTT05fVVNFUl9SRVFVRVNURUQKICAgICAgICAgICAgICAgICAgICAgICAgJiYgc2hvd24gPiAwKSBjb250aW51ZTsKICAgICAgICAgICAgICAgIGlmIChzaG93biA+IDApIHNiLmFwcGVuZCgiXG4iKTsKICAgICAgICAgICAgICAgIHNiLmFwcGVuZChuZXcgamF2YS50ZXh0LlNpbXBsZURhdGVGb3JtYXQoIk1NLWRkIEhIOm1tIiwKICAgICAgICAgICAgICAgICAgICAgICAgamF2YS51dGlsLkxvY2FsZS5VUykuZm9ybWF0KAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG5ldyBqYXZhLnV0aWwuRGF0ZShpbmZvLmdldFRpbWVzdGFtcCgpKSkpOwogICAgICAgICAgICAgICAgc2IuYXBwZW5kKCIgICIpLmFwcGVuZChyZWFzb25UZXh0KGluZm8uZ2V0UmVhc29uKCkpKTsKICAgICAgICAgICAgICAgIENoYXJTZXF1ZW5jZSBkID0gaW5mby5nZXREZXNjcmlwdGlvbigpOwogICAgICAgICAgICAgICAgaWYgKGQgIT0gbnVsbCkgewogICAgICAgICAgICAgICAgICAgIFN0cmluZyB0ID0gZC50b1N0cmluZygpLnRyaW0oKTsKICAgICAgICAgICAgICAgICAgICBpZiAodC5sZW5ndGgoKSA+IDUyKSB0ID0gdC5zdWJzdHJpbmcoMCwgNTIpOwogICAgICAgICAgICAgICAgICAgIGlmICh0Lmxlbmd0aCgpID4gMCkgc2IuYXBwZW5kKCIgICIpLmFwcGVuZCh0KTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIHNob3duKys7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIHNiLnRvU3RyaW5nKCk7CiAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIGUpIHsKICAgICAgICAgICAgcmV0dXJuICIiOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBTdHJpbmcgcmVhc29uVGV4dChpbnQgcikgewogICAgICAgIHN3aXRjaCAocikgewogICAgICAgICAgICBjYXNlIGFuZHJvaWQuYXBwLkFwcGxpY2F0aW9uRXhpdEluZm8uUkVBU09OX0NSQVNIOgogICAgICAgICAgICAgICAgcmV0dXJuICJKYXZhIOW0qea6gyI7CiAgICAgICAgICAgIGNhc2UgYW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mby5SRUFTT05fQ1JBU0hfTkFUSVZFOgogICAgICAgICAgICAgICAgcmV0dXJuICJOYXRpdmUg5bSp5rqDIjsKICAgICAgICAgICAgY2FzZSBhbmRyb2lkLmFwcC5BcHBsaWNhdGlvbkV4aXRJbmZvLlJFQVNPTl9BTlI6CiAgICAgICAgICAgICAgICByZXR1cm4gIuaXoOWTjeW6lCBBTlIiOwogICAgICAgICAgICBjYXNlIGFuZHJvaWQuYXBwLkFwcGxpY2F0aW9uRXhpdEluZm8uUkVBU09OX0xPV19NRU1PUlk6CiAgICAgICAgICAgICAgICByZXR1cm4gIuWGheWtmOS4jei2s+iiq+WbnuaUtiI7CiAgICAgICAgICAgIGNhc2UgYW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mby5SRUFTT05fU0lHTkFMRUQ6CiAgICAgICAgICAgICAgICByZXR1cm4gIuiiq+S/oeWPt+adgOatuyI7CiAgICAgICAgICAgIGNhc2UgYW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mby5SRUFTT05fRVhDRVNTSVZFX1JFU09VUkNFX1VTQUdFOgogICAgICAgICAgICAgICAgcmV0dXJuICLotYTmupDljaDnlKjov4fpq5giOwogICAgICAgICAgICBjYXNlIGFuZHJvaWQuYXBwLkFwcGxpY2F0aW9uRXhpdEluZm8uUkVBU09OX1VTRVJfUkVRVUVTVEVEOgogICAgICAgICAgICAgICAgcmV0dXJuICLmiYvliqjnu5PmnZ8iOwogICAgICAgICAgICBjYXNlIGFuZHJvaWQuYXBwLkFwcGxpY2F0aW9uRXhpdEluZm8uUkVBU09OX1VTRVJfU1RPUFBFRDoKICAgICAgICAgICAgICAgIHJldHVybiAi6KKr5YGc5q2iIjsKICAgICAgICAgICAgY2FzZSBhbmRyb2lkLmFwcC5BcHBsaWNhdGlvbkV4aXRJbmZvLlJFQVNPTl9QQUNLQUdFX1VQREFURUQ6CiAgICAgICAgICAgICAgICByZXR1cm4gIuimhuebluWuieijhSI7CiAgICAgICAgICAgIGNhc2UgYW5kcm9pZC5hcHAuQXBwbGljYXRpb25FeGl0SW5mby5SRUFTT05fRlJFRVpFUjoKICAgICAgICAgICAgICAgIHJldHVybiAi6KKr57O757uf5Ya757uT5Zue5pS2IjsKICAgICAgICAgICAgY2FzZSBhbmRyb2lkLmFwcC5BcHBsaWNhdGlvbkV4aXRJbmZvLlJFQVNPTl9PVEhFUjoKICAgICAgICAgICAgICAgIHJldHVybiAi57O757uf5Zue5pS2KOWFtuWugykiOwogICAgICAgICAgICBjYXNlIGFuZHJvaWQuYXBwLkFwcGxpY2F0aW9uRXhpdEluZm8uUkVBU09OX0VYSVRfU0VMRjoKICAgICAgICAgICAgICAgIHJldHVybiAi6Ieq6KGM6YCA5Ye6IjsKICAgICAgICAgICAgZGVmYXVsdDoKICAgICAgICAgICAgICAgIHJldHVybiAi5Y6f5Zug5Luj56CBICIgKyByOwogICAgICAgIH0KICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgY2xlYXIoQ29udGV4dCBjKSB7CiAgICAgICAgaWYgKGMgPT0gbnVsbCkgcmV0dXJuOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIEZpbGUgZiA9IG5ldyBGaWxlKGMuZ2V0RmlsZXNEaXIoKSwgRklMRSk7CiAgICAgICAgICAgIGlmIChmLmlzRmlsZSgpKSBmLmRlbGV0ZSgpOwogICAgICAgIH0gY2F0Y2ggKFRocm93YWJsZSBpZ25vcmVkKSB7CiAgICAgICAgfQogICAgfQp9Cg==
+package com.weavestars.app;
+
+import android.content.Context;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
+/**
+ * The last uncaught exception, written to private storage.
+ *
+ * The user's phone is not on adb, so a crash used to leave nothing behind but
+ * "it closed". Keeping the stack here (and a three-line summary on the version
+ * page) makes the next report actionable instead of a guess.
+ */
+public final class Crash {
+
+    private static final String FILE = "crash_last.txt";
+
+    private Crash() {}
+
+    /** Never throws: a recorder that crashes would hide the real failure. */
+    public static void record(Context c, Throwable e) {
+        if (c == null || e == null) return;
+        try {
+            StringWriter sw = new StringWriter();
+            sw.write(new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",
+                    java.util.Locale.US).format(new java.util.Date()));
+            sw.write("\n");
+            e.printStackTrace(new PrintWriter(sw));
+            byte[] bytes = sw.toString().getBytes("UTF-8");
+            File f = new File(c.getFilesDir(), FILE);
+            FileOutputStream fos = new FileOutputStream(f);
+            try {
+                fos.write(bytes);
+                fos.flush();
+            } finally {
+                fos.close();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Time + exception + first app frame, or "" when the last run was clean. */
+    public static String summary(Context c) {
+        if (c == null) return "";
+        File f = new File(c.getFilesDir(), FILE);
+        if (!f.isFile() || f.length() == 0) return "";
+        try {
+            byte[] buf = new byte[(int) Math.min(f.length(), 4096)];
+            FileInputStream in = new FileInputStream(f);
+            int n;
+            try {
+                n = in.read(buf);
+            } finally {
+                in.close();
+            }
+            if (n <= 0) return "";
+            String[] lines = new String(buf, 0, n, "UTF-8").split("\n");
+            StringBuilder sb = new StringBuilder();
+            if (lines.length > 0) sb.append(lines[0].trim());
+            int appFrames = 0;
+            for (int i = 1; i < lines.length && sb.length() < 300; i++) {
+                String s = lines[i].trim();
+                if (s.length() == 0) continue;
+                boolean head = s.contains("Exception") || s.contains("Error")
+                        || s.startsWith("Caused by");
+                boolean app = s.startsWith("at com.weavestars") && appFrames < 2;
+                if (head || app) {
+                    if (app) appFrames++;
+                    sb.append("\n").append(s);
+                }
+            }
+            return sb.toString();
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
+    /**
+     * Why the last few processes ended, straight from the system.
+     *
+     * A Java handler only sees Java exceptions: an ANR, a native crash or a
+     * low-memory kill leaves nothing in crash_last.txt. Android 11+ keeps a
+     * short history per package, which tells those cases apart.
+     */
+    public static String exitHistory(Context c) {
+        if (c == null || android.os.Build.VERSION.SDK_INT < 30) return "";
+        try {
+            android.app.ActivityManager am =
+                    (android.app.ActivityManager) c.getSystemService(
+                            Context.ACTIVITY_SERVICE);
+            if (am == null) return "";
+            java.util.List<android.app.ApplicationExitInfo> list =
+                    am.getHistoricalProcessExitReasons(c.getPackageName(), 0, 4);
+            if (list == null || list.isEmpty()) return "";
+            StringBuilder sb = new StringBuilder();
+            int shown = 0;
+            for (int i = 0; i < list.size() && shown < 3; i++) {
+                android.app.ApplicationExitInfo info = list.get(i);
+                if (info == null) continue;
+                // Skip a clean exit through the back button: it is not a fault.
+                if (info.getReason()
+                        == android.app.ApplicationExitInfo.REASON_USER_REQUESTED
+                        && shown > 0) continue;
+                if (shown > 0) sb.append("\n");
+                sb.append(new java.text.SimpleDateFormat("MM-dd HH:mm",
+                        java.util.Locale.US).format(
+                                new java.util.Date(info.getTimestamp())));
+                sb.append("  ").append(reasonText(info.getReason()));
+                CharSequence d = info.getDescription();
+                if (d != null) {
+                    String t = d.toString().trim();
+                    if (t.length() > 52) t = t.substring(0, 52);
+                    if (t.length() > 0) sb.append("  ").append(t);
+                }
+                shown++;
+            }
+            return sb.toString();
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
+    private static String reasonText(int r) {
+        switch (r) {
+            case android.app.ApplicationExitInfo.REASON_CRASH:
+                return "Java 崩溃";
+            case android.app.ApplicationExitInfo.REASON_CRASH_NATIVE:
+                return "Native 崩溃";
+            case android.app.ApplicationExitInfo.REASON_ANR:
+                return "无响应 ANR";
+            case android.app.ApplicationExitInfo.REASON_LOW_MEMORY:
+                return "内存不足被回收";
+            case android.app.ApplicationExitInfo.REASON_SIGNALED:
+                return "被信号杀死";
+            case android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE:
+                return "资源占用过高";
+            case android.app.ApplicationExitInfo.REASON_USER_REQUESTED:
+                return "手动结束";
+            case android.app.ApplicationExitInfo.REASON_USER_STOPPED:
+                return "被停止";
+            case android.app.ApplicationExitInfo.REASON_PACKAGE_UPDATED:
+                return "覆盖安装";
+            case android.app.ApplicationExitInfo.REASON_FREEZER:
+                return "被系统冻结回收";
+            case android.app.ApplicationExitInfo.REASON_OTHER:
+                return "系统回收(其它)";
+            case android.app.ApplicationExitInfo.REASON_EXIT_SELF:
+                return "自行退出";
+            default:
+                return "原因代码 " + r;
+        }
+    }
+
+    public static void clear(Context c) {
+        if (c == null) return;
+        try {
+            File f = new File(c.getFilesDir(), FILE);
+            if (f.isFile()) f.delete();
+        } catch (Throwable ignored) {
+        }
+    }
+}
