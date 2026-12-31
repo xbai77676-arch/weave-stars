@@ -80,6 +80,8 @@ public class MainActivity extends Activity
     public static final String EXTRA_BOT_EDIT = "bot_edit_conv";
     /** 从对话页跳进设置：退出时直接 finish，回到那个对话。 */
     public static final String EXTRA_BACK_TO_CHAT = "back_to_chat";
+    /** 空间消息通知：打开动态页并展开空间消息（回应）层。 */
+    public static final String EXTRA_OPEN_REPLIES = "open_replies";
 
     private static final String[] TITLES = { "消息", "日记", "动态" };
     private static final String[] SUBS = {
@@ -297,6 +299,16 @@ public class MainActivity extends Activity
 
     private void handleSettingsIntent(Intent i) {
         if (i == null) return;
+        if (i.getBooleanExtra(EXTRA_OPEN_REPLIES, false)) {
+            i.removeExtra(EXTRA_OPEN_REPLIES);
+            // 空间消息通知：落到动态页并展开回应层，而不是角色对话页。
+            if (pager != null) pager.goTo(2, false);
+            onPageSelected(2);
+            if (rootFrame != null) rootFrame.post(new Runnable() {
+                @Override public void run() { openRepliesInternal(); }
+            });
+            return;
+        }
         if (i.getBooleanExtra(EXTRA_BACK_TO_CHAT, false)) {
             i.removeExtra(EXTRA_BACK_TO_CHAT);
             backToChat = true;
