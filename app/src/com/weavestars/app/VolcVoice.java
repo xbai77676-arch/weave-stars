@@ -19,6 +19,7 @@ import java.util.Locale;
 import java.util.UUID;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
+import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
@@ -211,6 +212,11 @@ public final class VolcVoice {
         try {
             sock = (SSLSocket) SSLSocketFactory.getDefault()
                     .createSocket(ASR_HOST, 443);
+            // SSLSocket does not verify the hostname by default; enable HTTPS
+            // endpoint identification before any I/O triggers the handshake.
+            SSLParameters sslParams = sock.getSSLParameters();
+            sslParams.setEndpointIdentificationAlgorithm("HTTPS");
+            sock.setSSLParameters(sslParams);
             sock.setSoTimeout(60000);
             OutputStream netOut = sock.getOutputStream();
             InputStream netIn = sock.getInputStream();

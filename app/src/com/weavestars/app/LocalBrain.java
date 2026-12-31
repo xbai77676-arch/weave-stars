@@ -442,8 +442,7 @@ public final class LocalBrain {
         if (!endpoint.endsWith("/chat/completions"))
             endpoint = endpoint + "/chat/completions";
         String key = apiKey(c);
-        LocalLog.record(c, "API", "POST " + endpoint + " model=" + model(c)
-                + " keyPrefix=" + key.substring(0, Math.min(6, key.length())));
+        LocalLog.record(c, "API", "POST " + endpoint + " model=" + model(c));
         HttpURLConnection conn = (HttpURLConnection) new URL(endpoint).openConnection();
         conn.setRequestMethod("POST");
         conn.setConnectTimeout(8000);

@@ -67,7 +67,7 @@ public final class Crash {
                 if (s.length() == 0) continue;
                 boolean head = s.contains("Exception") || s.contains("Error")
                         || s.startsWith("Caused by");
-                boolean app = s.startsWith("at com.workbuddy") && appFrames < 2;
+                boolean app = s.startsWith("at com.weavestars") && appFrames < 2;
                 if (head || app) {
                     if (app) appFrames++;
                     sb.append("\n").append(s);
