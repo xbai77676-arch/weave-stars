@@ -8,6 +8,7 @@ import android.util.Base64;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import java.io.ByteArrayOutputStream;
@@ -835,6 +836,11 @@ public final class QQBotBridge {
             if (path == null || path.length() == 0) path = "/";
             if (u.getRawQuery() != null) path += "?" + u.getRawQuery();
             SSLSocket s = (SSLSocket) SSLSocketFactory.getDefault().createSocket(host, port);
+            // SSLSocket does not verify the hostname by default; enable HTTPS
+            // endpoint identification before any I/O triggers the handshake.
+            SSLParameters sslParams = s.getSSLParameters();
+            sslParams.setEndpointIdentificationAlgorithm("HTTPS");
+            s.setSSLParameters(sslParams);
             s.setSoTimeout(12000);
             this.socket = s;
             this.in = s.getInputStream();

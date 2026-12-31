@@ -103,13 +103,22 @@ public final class LocalMedia {
             ZipEntry e;
             byte[] buf = new byte[16384];
             while ((e = zin.getNextEntry()) != null) {
+                if (count >= 3000 || bytes > 1073741824L)
+                    throw new Exception("媒体包超出导入上限");
                 if (e.isDirectory()) continue;
                 String name = basename(e.getName());
                 if (name.length() == 0 || name.startsWith(".")) continue;
                 File out = new File(dir(c), name);
                 FileOutputStream fo = new FileOutputStream(out);
                 int n;
-                while ((n = zin.read(buf)) > 0) { fo.write(buf, 0, n); bytes += n; }
+                while ((n = zin.read(buf)) > 0) {
+                    fo.write(buf, 0, n);
+                    bytes += n;
+                    if (bytes > 1073741824L) {
+                        fo.close();
+                        throw new Exception("媒体包超出导入上限");
+                    }
+                }
                 fo.close();
                 zin.closeEntry();
                 count++;

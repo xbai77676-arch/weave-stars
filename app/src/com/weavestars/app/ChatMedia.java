@@ -260,7 +260,9 @@ public final class ChatMedia {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
-            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            int cap = 16 * 1024 * 1024;
+            while ((n = in.read(buf)) > 0 && bos.size() < cap)
+                bos.write(buf, 0, Math.min(n, cap - bos.size()));
             in.close();
             z.close();
             String xml = new String(bos.toByteArray(),

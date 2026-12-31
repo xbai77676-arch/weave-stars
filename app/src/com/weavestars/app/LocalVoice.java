@@ -369,7 +369,6 @@ public final class LocalVoice {
                 ? "data-url(" + voice.length() + " chars)" : voice;
         LocalLog.record(c, "VOICE/API", "POST " + url
                 + " model=" + payload.optString("model")
-                + " keyPrefix=" + kk.substring(0, Math.min(6, kk.length()))
                 + " format=" + (audio == null ? "" : audio.optString("format", ""))
                 + " voice=" + voiceBrief);
         int[] backoff = { 2, 5 };
