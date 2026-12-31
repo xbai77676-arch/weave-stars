@@ -125,6 +125,48 @@ public final class Notifier {
     }
 
     /**
+     * A space (moments) interaction reply: tapping opens the space
+     * messages layer on the 动态 tab, not the character conversation.
+     */
+    public static void momentReply(Context c, String convId, String title,
+                                   String text) {
+        try {
+            NotificationManager nm = (NotificationManager)
+                    c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(CHANNEL,
+                        "织星的回复", NotificationManager.IMPORTANCE_HIGH);
+                ch.enableVibration(true);
+                nm.createNotificationChannel(ch);
+            }
+            Intent i = new Intent(c, MainActivity.class);
+            i.putExtra(MainActivity.EXTRA_OPEN_REPLIES, true);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                    | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            int id = ("moment:" + convId).hashCode();
+            PendingIntent pi = PendingIntent.getActivity(c, id, i,
+                    PendingIntent.FLAG_UPDATE_CURRENT);
+            String body = text == null ? "" : text.trim();
+            if (body.length() > 120) body = body.substring(0, 120) + "…";
+            String name = roleName(c, convId, title);
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(c, CHANNEL)
+                    : new Notification.Builder(c);
+            b.setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(name)
+                    .setContentText(body)
+                    .setStyle(new Notification.BigTextStyle().bigText(body))
+                    .setAutoCancel(true).setContentIntent(pi);
+            Bitmap icon = roleIcon(c, convId, name);
+            if (icon != null) b.setLargeIcon(icon);
+            nm.notify(id, b.build());
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
      * The character's name, not the conversation title: auto-titling names a
      * new chat after its first sentence, and some callers pass a generic
      * "角色", so the notification would otherwise never show who replied.

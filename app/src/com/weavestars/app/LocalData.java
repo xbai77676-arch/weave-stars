@@ -569,7 +569,7 @@ public final class LocalData {
         if (reply == null || reply.length() == 0) return;
         try {
             String name = LocalData.whoName(who);
-            Notifier.reply(c, PersonaCard.convIdFor(c, who), name, reply);
+            Notifier.momentReply(c, PersonaCard.convIdFor(c, who), name, reply);
         } catch (Exception ignored) {}
     }
 
