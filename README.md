@@ -4,6 +4,15 @@
 
 纯 Java 本地实现，数据全部存在手机本地，不上传、没有统计和广告 SDK。模型接口自己填地址和 Key，想接哪家接哪家。
 
+## 界面
+
+<p>
+  <img src="docs/screenshots/messages.jpg" width="200" alt="消息">
+  <img src="docs/screenshots/moments.jpg" width="200" alt="空间动态">
+  <img src="docs/screenshots/diary.jpg" width="200" alt="日记">
+  <img src="docs/screenshots/settings.jpg" width="200" alt="设置">
+</p>
+
 ## 为什么用织星
 
 - **角色是活的**：人格卡（名字、性格、称呼、补充设定、音色）直接进系统提示词；角色有自己的日记、空间动态、今日心情和记忆星图，不只是问答机器
