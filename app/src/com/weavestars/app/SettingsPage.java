@@ -1889,7 +1889,7 @@ public class SettingsPage implements Page {
     }
 
     private void fillAboutLog(LinearLayout body) {
-        body.addView(aboutBlock("1.0.95 · 测试版",
+        body.addView(aboutBlock("1.0.96 · 测试版",
                 "修复了一些bug，提升软件稳定性。"));
     }
     private void fillAboutAndroid(LinearLayout body) {

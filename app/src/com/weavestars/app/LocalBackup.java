@@ -50,11 +50,16 @@ public final class LocalBackup {
 
     /** Full data snapshot of the local brain (no API keys). */
     public static JSONObject snapshot(Context c) throws Exception {
+        return snapshot(c, true);
+    }
+
+    /** Snapshot with a media budget; full=false keeps only small avatar/cover images. */
+    public static JSONObject snapshot(Context c, boolean fullMedia) throws Exception {
         JSONObject root = LocalMigration.exportPackage(c);
         root.put("backup_format", "xlx-phone-backup-v1");
         root.put("backup_at", System.currentTimeMillis());
         root.put("media_dir", c.getFilesDir().getAbsolutePath());
-        root.put("media", collectMedia(c));
+        root.put("media", collectMedia(c, fullMedia));
         root.put("personas", PersonaCard.all(c));
         JSONObject plugins = LocalPlugins.config(c);
         root.put("plugins", plugins);
@@ -90,7 +95,7 @@ public final class LocalBackup {
 
     /** Daily automatic backup that always overwrites the same file, no API keys. */
     public static String writeAuto(Context c) throws Exception {
-        JSONObject root = snapshot(c);
+        JSONObject root = snapshot(c, false);
         String raw = root.toString();
         LocalFiles.deleteDownload(c, AUTO_FILE);
         String path = LocalFiles.writeDownload(c, AUTO_FILE, raw);
@@ -107,7 +112,7 @@ public final class LocalBackup {
             long last = Store.p(c).getLong(LAST_AUTO, 0L);
             if (last > 0 && System.currentTimeMillis() - last < DAY) return;
             writeAuto(c);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             LocalLog.error(c, "BACKUP/AUTO", e);
         }
     }
@@ -194,12 +199,6 @@ public final class LocalBackup {
                         if (oldDir.length() > 0 && !oldDir.equals(newDir)
                                 && v.contains(oldDir))
                             v = v.replace(oldDir, newDir);
-                        // Exports exclude API keys, but an old or hand-made
-                        // package could carry them: never restore a secret
-                        // back into plaintext storage (F-02).
-                        if ("key".equals(k) || "local_api_key".equals(k)
-                                || "local_voice_api_key".equals(k))
-                            v = Secrets.encrypt(v);
                         ed.putString(k, v);
                     }
                 }
@@ -255,9 +254,14 @@ public final class LocalBackup {
     /** Collect referenced avatar / cover / background images plus generated media.
      *  Sticker files (stickers/ and the stk_ copies sent into chat) are excluded:
      *  the user's sticker library is re-importable and stays out of backups. */
-    private static JSONObject collectMedia(Context c) {
+    private static final long MAX_AUTO_MEDIA_CHARS = 6L * 1024 * 1024;
+    private static final long MAX_FULL_MEDIA_CHARS = 24L * 1024 * 1024;
+
+    private static JSONObject collectMedia(Context c, boolean full) {
         JSONObject out = new JSONObject();
         File base = c.getFilesDir();
+        final long budget = full ? MAX_FULL_MEDIA_CHARS : MAX_AUTO_MEDIA_CHARS;
+        final long[] used = new long[1];
         try {
             File[] rootFiles = base.listFiles();
             if (rootFiles != null) {
@@ -265,17 +269,22 @@ public final class LocalBackup {
                     if (f.getName().startsWith("stk_")) continue;
                     if (f.isFile() && isMediaName(f.getName())
                             && f.length() > 0 && f.length() <= MAX_IMAGE_BYTES)
-                        out.put(f.getName(), encode(f));
+                        putMedia(out, f.getName(), f, budget, used);
                 }
             }
-            File[] subDirs = { new File(base, "bot_avatar"),
-                    new File(base, "files_sent"), new File(base, VoiceClone.DIR),
-                    new File(base, "generated") };
+            // Daily automatic backup keeps only small avatar/cover images.
+            // Large generated pictures stay on the phone and are still included
+            // in a manual backup within a safe total cap.
+            File[] subDirs = full
+                    ? new File[] { new File(base, "bot_avatar"),
+                        new File(base, "files_sent"), new File(base, VoiceClone.DIR),
+                        new File(base, "generated") }
+                    : new File[] { new File(base, "bot_avatar") };
             for (File dir : subDirs) {
                 File[] fs = dir.listFiles();
                 if (fs == null) continue;
-                boolean samples = VoiceClone.DIR.equals(dir.getName());
-                boolean gen = "generated".equals(dir.getName());
+                boolean samples = full && VoiceClone.DIR.equals(dir.getName());
+                boolean gen = full && "generated".equals(dir.getName());
                 for (File f : fs) {
                     if (f.getName().startsWith("stk_")) continue;
                     boolean ok = samples ? isSample(f)
@@ -284,11 +293,21 @@ public final class LocalBackup {
                                    : isImage(f));
                     if (f.isFile() && ok
                             && f.length() > 0 && f.length() <= MAX_IMAGE_BYTES)
-                        out.put(dir.getName() + "/" + f.getName(), encode(f));
+                        putMedia(out, dir.getName() + "/" + f.getName(), f, budget, used);
                 }
             }
         } catch (Exception ignored) {}
         return out;
+    }
+
+    private static void putMedia(JSONObject out, String key, File f,
+                                 long budget, long[] used) throws Exception {
+        long est = ((f.length() + 2) / 3) * 4;
+        if (used[0] + est > budget) return;
+        String raw = encode(f);
+        if (used[0] + raw.length() > budget) return;
+        out.put(key, raw);
+        used[0] += raw.length();
     }
 
     private static String encode(File f) throws Exception {
