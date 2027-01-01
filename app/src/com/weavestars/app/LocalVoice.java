@@ -44,7 +44,7 @@ public final class LocalVoice {
     }
 
     public static String voiceKey(Context c) {
-        String k = Store.p(c).getString("local_voice_api_key", "").trim();
+        String k = Secrets.get(c, "local_voice_api_key").trim();
         return k.length() > 0 ? k : LocalBrain.apiKey(c);
     }
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F-02: the single "weavestars" SharedPreferences file holds API keys and
+     QQ bot secrets (Keystore-encrypted at rest). Keystore keys never leave
+     the device, so a restored copy could not be decrypted anyway; keep the
+     whole file out of Android Auto Backup / device-transfer backups.
+     Users move data with the in-app backup export, which already excludes
+     API keys. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="weavestars.xml" />
+</full-backup-content>

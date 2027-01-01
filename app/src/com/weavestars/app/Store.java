@@ -92,7 +92,7 @@ public final class Store {
     }
 
     public static String url(Context c) { return p(c).getString("url", ""); }
-    public static String key(Context c) { return p(c).getString("key", ""); }
+    public static String key(Context c) { return Secrets.get(c, "key"); }
     public static String user(Context c) {
         String u = p(c).getString("user", "mobile_user");
         return u.length() == 0 ? "mobile_user" : u;

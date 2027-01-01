@@ -43,7 +43,7 @@ public final class LocalBrain {
     }
 
     public static String apiKey(Context c) {
-        return Store.p(c).getString("local_api_key", "").trim();
+        return Secrets.get(c, "local_api_key").trim();
     }
 
     public static String model(Context c) {

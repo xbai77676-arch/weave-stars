@@ -194,6 +194,12 @@ public final class LocalBackup {
                         if (oldDir.length() > 0 && !oldDir.equals(newDir)
                                 && v.contains(oldDir))
                             v = v.replace(oldDir, newDir);
+                        // Exports exclude API keys, but an old or hand-made
+                        // package could carry them: never restore a secret
+                        // back into plaintext storage (F-02).
+                        if ("key".equals(k) || "local_api_key".equals(k)
+                                || "local_voice_api_key".equals(k))
+                            v = Secrets.encrypt(v);
                         ed.putString(k, v);
                     }
                 }

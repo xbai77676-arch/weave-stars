@@ -257,16 +257,51 @@ public final class QQBotBridge {
         }
     }
 
+    /**
+     * Stored bot configs with secrets decrypted for in-memory use. Legacy
+     * plaintext secrets are migrated to Keystore-encrypted form on read
+     * (F-02); a secret that no longer decrypts reads back empty so the bot
+     * simply does not connect instead of crashing.
+     */
     public static JSONArray bots(Context c) {
         try {
             String raw = Store.p(c).getString(KEY_BOTS, "");
-            if (raw.length() > 2) return new JSONArray(raw);
+            if (raw.length() <= 2) return new JSONArray();
+            JSONArray arr = new JSONArray(raw);
+            boolean migrate = false;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject b = arr.optJSONObject(i);
+                if (b == null) continue;
+                String secret = b.optString("secret", "");
+                if (secret.length() == 0) continue;
+                if (Secrets.isEncrypted(secret)) {
+                    String plain = Secrets.decrypt(secret);
+                    b.put("secret", plain == null ? "" : plain);
+                } else {
+                    migrate = true;
+                }
+            }
+            if (migrate) saveBots(c, arr);
+            return arr;
         } catch (Exception ignored) {}
         return new JSONArray();
     }
 
+    /** Persist bot configs with each secret Keystore-encrypted (F-02). */
     public static void saveBots(Context c, JSONArray arr) {
-        Store.p(c).edit().putString(KEY_BOTS, arr.toString()).apply();
+        try {
+            // Copy first: the caller's array keeps plaintext secrets, only
+            // the stored JSON is encrypted.
+            JSONArray out = new JSONArray(arr.toString());
+            for (int i = 0; i < out.length(); i++) {
+                JSONObject b = out.optJSONObject(i);
+                if (b == null) continue;
+                String secret = b.optString("secret", "");
+                if (secret.length() > 0)
+                    b.put("secret", Secrets.encrypt(secret));
+            }
+            Store.p(c).edit().putString(KEY_BOTS, out.toString()).apply();
+        } catch (Exception ignored) {}
     }
 
     public static boolean isOn(Context c) {
