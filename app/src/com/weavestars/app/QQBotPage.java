@@ -355,7 +355,7 @@ public final class QQBotPage {
         final Dialog[] box = new Dialog[1];
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(Glass.liquid(c, t, Ui.dp(c, 20)));
+        card.setBackground(Glass.menuGlass(c, t, Ui.dp(c, 20)));
         card.setPadding(Ui.dp(c, 18), Ui.dp(c, 16), Ui.dp(c, 18), Ui.dp(c, 16));
         card.addView(Ui.text(c, title, 16, t.text, true), lp(0, Ui.dp(c, 10)));
         if (body instanceof View) {

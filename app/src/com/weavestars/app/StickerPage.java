@@ -266,7 +266,7 @@ public final class StickerPage {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER);
-        card.setBackground(Glass.liquid(c, t, Ui.dp(c, 18)));
+        card.setBackground(Glass.menuGlass(c, t, Ui.dp(c, 18)));
         card.setPadding(Ui.dp(c, 16), Ui.dp(c, 14), Ui.dp(c, 16), Ui.dp(c, 14));
 
         ImageView iv = new ImageView(c);

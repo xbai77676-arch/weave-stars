@@ -17,8 +17,8 @@ android {
         // changes runtime behaviour (foreground services, media permissions) and
         // is a separate decision from migrating the build system.
         targetSdk 28
-        versionCode 96
-        versionName '1.0.96'
+        versionCode 99
+        versionName '1.0.99'
     }
 
     signingConfigs {

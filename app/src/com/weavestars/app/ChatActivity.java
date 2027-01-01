@@ -2519,10 +2519,11 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
 
     private void showTextFile(File f, String name) {
         String body = ChatMedia.readText(f, 20000);
-        Dialog d = new Dialog(this);
+        final Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(Glass.liquid(this, t, Ui.dockR(this)));
+        card.setBackground(Glass.menuGlass(this, t, Ui.dockR(this)));
         card.setPadding(dp(16), dp(14), dp(16), dp(16));
         TextView title = Ui.text(this, name, 14, t.text, true);
         title.setSingleLine(true);
@@ -2546,13 +2547,32 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
         cp.topMargin = dp(10);
         card.addView(close, cp);
         d.setContentView(card);
-        if (d.getWindow() != null) {
-            d.getWindow().setBackgroundDrawable(
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(
                     new android.graphics.drawable.ColorDrawable(0));
-            Ui.immersiveDialog(d.getWindow(), this);
-            Glass.blurWindow(d.getWindow(), this);
+            w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            Ui.immersiveDialog(w, this);
+            Glass.blurWindow(w, this);
+            w.setDimAmount(0.55f);
         }
+        card.setScaleX(0.9f);
+        card.setScaleY(0.9f);
+        card.setAlpha(0f);
         d.show();
+        // The window only exists once shown; without an explicit width the
+        // card collapses to a narrow strip around the wrapping text.
+        if (w != null) {
+            int width = (int) (getResources().getDisplayMetrics().widthPixels
+                    * 0.86f);
+            w.setLayout(Math.min(width, dp(560)),
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        card.animate().scaleX(1f).scaleY(1f).alpha(1f)
+                .setDuration(220)
+                .setInterpolator(
+                        new android.view.animation.OvershootInterpolator(1.1f))
+                .start();
     }
 
     private void showImageFile(final File f) {
@@ -2566,12 +2586,12 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
             if (bm == null) throw new Exception("decode");
             final Dialog d = new Dialog(this,
                     android.R.style.Theme_Black_NoTitleBar_Fullscreen);
-            FrameLayout box = new FrameLayout(this);
+            final FrameLayout box = new FrameLayout(this);
             box.setBackgroundColor(0xFF000000);
             View iv = new PhotoZoomView(this, bm,
                     new PhotoZoomView.OnTap() {
                 @Override public void onSingleTap(float x, float y) {
-                    d.dismiss();
+                    photoCloseAnim(d, box);
                 }
             });
             box.addView(iv, new FrameLayout.LayoutParams(
@@ -2582,7 +2602,7 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
                     FrameLayout.LayoutParams.WRAP_CONTENT,
                     FrameLayout.LayoutParams.WRAP_CONTENT,
                     Gravity.TOP | Gravity.END);
-            sp.topMargin = Ui.statusBarHeight(this) + dp(12);
+            sp.topMargin = dp(12);
             sp.rightMargin = dp(14);
             save.setLayoutParams(sp);
             save.setOnClickListener(new View.OnClickListener() {
@@ -2592,16 +2612,13 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
             });
             box.addView(save);
             View.OnClickListener close = new View.OnClickListener() {
-                @Override public void onClick(View v) { d.dismiss(); }
+                @Override public void onClick(View v) {
+                    photoCloseAnim(d, box);
+                }
             };
             box.setOnClickListener(close);
             d.setContentView(box);
-            Window w = d.getWindow();
-            if (w != null) {
-                w.setBackgroundDrawableResource(android.R.color.black);
-                blackSystemBars(w);
-            }
-            d.show();
+            showPhotoDialog(d, box);
         } catch (Exception e) {
             toast("这张图打不开");
         }
@@ -5569,8 +5586,6 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
                 android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         FrameLayout box = new FrameLayout(this);
         box.setBackgroundColor(0xFF000000);
-        // Keep tall 9:16 pictures clear of the status bar and gesture area.
-        box.setPadding(0, Ui.statusBarHeight(this), 0, Ui.navInset(this));
         // QQ-style viewer: a softly blurred, darkened version of the photo
         // fills the background instead of a hard black band above/below it.
         Bitmap backdrop = blurBackdrop(bmp);
@@ -5606,7 +5621,7 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
         final View big = gifPlaying ? gifView
                 : new PhotoZoomView(this, bmp, new PhotoZoomView.OnTap() {
                     @Override public void onSingleTap(float x, float y) {
-                        d.dismiss();
+                        photoCloseAnim(d, box);
                     }
                 });
         box.addView(big, new FrameLayout.LayoutParams(
@@ -5653,19 +5668,88 @@ public class ChatActivity extends Activity implements ChatBus.Listener {
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
 
         View.OnClickListener close = new View.OnClickListener() {
-            @Override public void onClick(View v) { d.dismiss(); }
+            @Override public void onClick(View v) {
+                photoCloseAnim(d, box);
+            }
         };
         box.setOnClickListener(close);
 
         d.setContentView(box);
+        showPhotoDialog(d, box);
+    }
+
+    /** Opaque black status/nav bars, pop-in and shrink-out for photo dialogs. */
+    private void showPhotoDialog(final Dialog d, final FrameLayout box) {
         Window w = d.getWindow();
         if (w != null) {
             w.setLayout(WindowManager.LayoutParams.MATCH_PARENT,
                     WindowManager.LayoutParams.MATCH_PARENT);
             w.setBackgroundDrawableResource(android.R.color.black);
-            blackSystemBars(w);
+            w.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN
+                    | WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
+                    | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+            w.addFlags(WindowManager.LayoutParams
+                    .FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            if (Build.VERSION.SDK_INT >= 21) {
+                w.setStatusBarColor(Color.BLACK);
+                w.setNavigationBarColor(Color.BLACK);
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                w.setNavigationBarContrastEnforced(false);
+            }
+            View decor = w.getDecorView();
+            int vis = decor.getSystemUiVisibility();
+            vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            vis &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            vis &= ~View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+            vis &= ~View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            vis &= ~View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+            decor.setSystemUiVisibility(vis);
         }
+        d.setOnKeyListener(new DialogInterface.OnKeyListener() {
+            @Override public boolean onKey(DialogInterface dialog, int keyCode,
+                                           android.view.KeyEvent event) {
+                if (keyCode == android.view.KeyEvent.KEYCODE_BACK
+                        && event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                    photoCloseAnim(d, box);
+                    return true;
+                }
+                return false;
+            }
+        });
         d.show();
+        Window sw = d.getWindow();
+        if (sw != null) {
+            sw.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            if (Build.VERSION.SDK_INT >= 21) {
+                sw.setStatusBarColor(Color.BLACK);
+                sw.setNavigationBarColor(Color.BLACK);
+            }
+        }
+        box.setAlpha(0f);
+        box.setScaleX(0.9f);
+        box.setScaleY(0.9f);
+        box.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                .setDuration(200)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
+    }
+
+    private static void photoCloseAnim(final Dialog d, final FrameLayout box) {
+        if (d == null || !d.isShowing()) return;
+        if (box == null) { d.dismiss(); return; }
+        if (Boolean.TRUE.equals(box.getTag())) return;
+        box.setTag(Boolean.TRUE);
+        box.animate().alpha(0f).scaleX(0.9f).scaleY(0.9f)
+                .setDuration(160)
+                .setInterpolator(
+                        new android.view.animation.AccelerateInterpolator())
+                .withEndAction(new Runnable() {
+                    @Override public void run() {
+                        box.setTag(null);
+                        try { d.dismiss(); } catch (Throwable ignored) {}
+                    }
+                }).start();
     }
 
     /** Save a chat photo into the local sticker library from the full-screen viewer. */

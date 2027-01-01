@@ -457,7 +457,7 @@ public final class Glass {
         veil.setShape(GradientDrawable.RECTANGLE);
         veil.setCornerRadius(radius);
         veil.setColor(alpha(t.isDark ? 0xFF101824 : 0xFFF8FBFF,
-                t.isDark ? 0x78 : 0x64));
+                t.isDark ? 0xDC : 0xD8));
         return new LayerDrawable(new Drawable[] {
                 liquid(c, t, radius, selected), veil });
     }
@@ -882,7 +882,7 @@ public final class Glass {
                 android.view.WindowManager.LayoutParams lp = w.getAttributes();
                 java.lang.reflect.Field f = lp.getClass()
                         .getField("blurBehindRadius");
-                f.setInt(lp, Ui.dp(c, 56));
+                f.setInt(lp, Ui.dp(c, 80));
                 w.setAttributes(lp);
             } catch (Throwable ignored) {
             }
